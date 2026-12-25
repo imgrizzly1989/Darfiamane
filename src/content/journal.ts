@@ -1,0 +1,87 @@
+import type { City, Locale, Service } from "@/lib/domain";
+export type Block = { h?: string; p?: string; ul?: string[] };
+export type Article = { slug: string; locale: Locale; category: string; title: string; excerpt: string; date: string; service?: Service; city?: City; blocks: Block[]; draft?: string };
+
+/** Articles d'origine. Les suivants se rédigent dans Operations > Journal. `draft` empêche la publication. */
+export const ARTICLES: Article[] = [
+  { slug: "comment-choisir-une-nounou-au-maroc", locale: "fr", category: "Garde d’enfants", title: "Comment choisir une nounou au Maroc ?", date: "2026-12-26", service: "nounou",
+    excerpt: "Avant de chercher un prénom, décrivez une journée. C’est elle qui vous dira quelle nounou il vous faut.",
+    blocks: [
+      { p: "La plupart des recherches commencent par un numéro de téléphone transmis par une amie. C’est une bonne source, mais un mauvais point de départ : la nounou qui convenait à ses jumeaux de six ans n’est pas forcément celle de votre bébé de quatre mois." },
+      { h: "Écrivez une journée réelle", p: "Prenez un mardi ordinaire et notez-le heure par heure : réveil, départ, sieste, sortie d’école, bain, dîner, votre retour. Vous verrez apparaître les moments où il faut une personne, et ceux où deux tâches se chevauchent." },
+      { h: "Fixez vos critères indispensables", p: "Trois suffisent. Au-delà, vous éliminerez des personnes excellentes pour des détails.", ul: ["Une expérience avec l’âge de votre enfant", "Une disponibilité qui couvre vos horaires réels, trajets compris", "Une référence que l’on peut joindre"] },
+      { h: "Vérifiez les références avec de vraies questions", p: "« Est-elle bien ? » amène toujours la même réponse. Demandez plutôt : que faisait-elle quand votre enfant refusait de manger ? Pourquoi la mission s’est-elle terminée ? La reprendriez-vous demain ?" },
+      { h: "Organisez une rencontre avec l’enfant", p: "Une heure à la maison en dit davantage qu’un long entretien. Observez si elle se met à hauteur de l’enfant, si elle pose des questions, si elle remarque les dangers de la pièce." },
+      { h: "Commencez progressivement", p: "Prévoyez quelques jours en votre présence. Montrez les gestes, les numéros d’urgence, les allergies, les règles. Écrivez-les : tout le monde oublie la moitié de ce qu’on lui dit le premier jour." },
+    ] },
+  { slug: "questions-entretien-nounou", locale: "fr", category: "Garde d’enfants", title: "Les questions à poser lors d’un entretien avec une nounou", date: "2026-12-26", service: "nounou",
+    excerpt: "Douze questions concrètes, et quatre que l’on ne pose pas.",
+    blocks: [
+      { p: "Un entretien réussi ressemble à une conversation. Préparez vos questions, puis laissez parler. Les exemples comptent plus que les qualités annoncées." },
+      { h: "Sur l’expérience", ul: ["Quel âge avaient les enfants que vous gardiez ?", "Décrivez-moi une journée dans votre dernière famille.", "Quel moment était le plus difficile ? Que faisiez-vous ?", "Pourquoi cette mission s’est-elle terminée ?"] },
+      { h: "Sur la sécurité", ul: ["Un enfant de deux ans s’étouffe en mangeant. Que faites-vous d’abord ?", "Il a de la fièvre et vous n’arrivez pas à me joindre. Que faites-vous ?", "Avez-vous suivi une formation aux premiers secours ?", "Comment utilisez-vous votre téléphone pendant la garde ?"] },
+      { h: "Sur l’organisation", ul: ["Combien de temps vous faut-il pour venir jusqu’ici ?", "Quels jours ne pouvez-vous pas travailler ?", "Quelles tâches acceptez-vous en plus de la garde, et lesquelles non ?", "Qu’attendez-vous de nous ?"] },
+      { h: "Ce que l’on ne demande pas", p: "La religion, les projets de grossesse, l’état de santé intime, l’origine de la famille. Ces questions n’apprennent rien sur la capacité à garder un enfant et n’ont pas leur place dans un entretien." },
+      { h: "Après l’entretien", p: "Notez vos impressions le jour même, avec la même grille pour chaque personne. Prévenez aussi celles que vous ne retenez pas : c’est une marque de respect, et le monde est petit." },
+    ] },
+  { slug: "organiser-le-personnel-d-une-villa", locale: "fr", category: "Résidences privées", title: "Comment organiser le personnel d’une villa ?", date: "2026-12-26", service: "menage",
+    excerpt: "Une villa ne manque pas toujours de personnel. Elle manque souvent d’un planning.",
+    blocks: [
+      { p: "Quand trois personnes travaillent dans la même maison, les difficultés viennent rarement des compétences. Elles viennent des zones grises : qui ferme les volets, qui commande le gaz, qui prévient lorsque le jardinier ne vient pas." },
+      { h: "Dessinez la maison par zones", p: "Réception, chambres, cuisine, linge, extérieurs. Attribuez à chaque zone un responsable et une fréquence. Un tableau d’une page affiché en cuisine vaut mieux qu’un long document que personne ne lit." },
+      { h: "Séparez le permanent du ponctuel", p: "L’entretien quotidien et le jardin demandent une présence régulière. Les réceptions, les grands nettoyages et les arrivées d’invités relèvent d’un renfort. Mélanger les deux épuise l’équipe." },
+      { h: "Désignez une seule voix", p: "Les consignes doivent venir d’une personne : vous, votre conjoint ou un membre du personnel qui en a l’expérience. Des ordres contradictoires sont la première cause de départ." },
+      { h: "Tenez un carnet de maison", ul: ["Les contacts utiles : plombier, piscine, syndic, urgences", "Les matières fragiles et les produits à ne pas employer", "Les codes, clés et personnes autorisées à entrer", "Le calendrier des entretiens annuels"] },
+      { h: "Protégez les temps de repos", p: "Une équipe logée sur place n’est pas disponible en permanence. Écrivez les heures de travail et les jours de repos, puis respectez-les vous-même." },
+    ] },
+  { slug: "definir-les-missions-d-une-femme-de-menage", locale: "fr", category: "Organisation du foyer", title: "Comment définir les missions d’une femme de ménage ?", date: "2026-12-26", service: "menage",
+    excerpt: "« Faire le ménage » n’est pas une mission. Voici comment l’écrire en une demi-page.",
+    blocks: [
+      { p: "Une description claire évite deux déceptions : celle de la famille qui trouve que ce n’est pas assez, et celle de la personne qui découvre chaque semaine une tâche nouvelle." },
+      { h: "Classez par fréquence", ul: ["Chaque jour : cuisine, salles d’eau, lits, sols des pièces de vie", "Chaque semaine : draps, repassage, poussière en hauteur, réfrigérateur", "Chaque mois : vitres, intérieur des placards, terrasses", "Selon la saison : tapis, rideaux, rangement des vêtements"] },
+      { h: "Estimez le temps, puis ajoutez de la marge", p: "Faites vous-même une pièce, montre en main. Le résultat surprend souvent. Le repassage, en particulier, est presque toujours sous-estimé." },
+      { h: "Précisez ce qui est exclu", p: "Garde d’enfants, courses, repas, animaux : si ces tâches ne sont pas prévues, dites-le. Si elles le sont, comptez-les dans les heures." },
+      { h: "Montrez une fois", p: "Pliage des serviettes, sens du parquet, objets à ne pas déplacer. Une visite commentée le premier jour vaut mieux que dix remarques ensuite." },
+      { h: "Faites le point après un mois", p: "Un quart d’heure, assis, avec la liste. Ce qui fonctionne, ce qui prend trop de temps, ce qu’il faut ajuster." },
+    ] },
+  { slug: "recruter-un-chauffeur-prive", locale: "fr", category: "Recrutement", title: "Comment recruter un chauffeur privé ?", date: "2026-12-26", service: "chauffeur",
+    excerpt: "Vingt minutes sur la route vous en diront plus qu’une heure au salon.",
+    blocks: [
+      { p: "Un chauffeur porte une double responsabilité : la sécurité de ceux qu’il conduit, et la discrétion sur ce qu’il entend. Les deux se vérifient." },
+      { h: "Définissez l’amplitude avant le salaire", p: "Un trajet à 7 h et un autre à 21 h font une très longue journée, même avec deux heures de conduite. Notez les heures de début, de fin et de pause d’une semaine complète." },
+      { h: "Vérifiez les documents", ul: ["Permis en cours de validité, dans la bonne catégorie", "Expérience déclarée et anciens employeurs joignables", "Votre assurance : le conducteur doit être couvert, demandez une confirmation écrite à votre assureur"] },
+      { h: "Faites un essai sur votre propre trajet", p: "Prenez l’itinéraire de l’école ou du bureau à l’heure habituelle. Observez les distances, l’usage du téléphone, la réaction à un conducteur agressif, la manière de se garer." },
+      { h: "Avec des enfants", p: "Sièges adaptés, ceintures, règle de remise à un adulte désigné : écrivez ces consignes et demandez au candidat de les reformuler." },
+      { h: "La confidentialité", p: "Expliquez ce qui ne doit pas être répété : déplacements, conversations, visiteurs. Un engagement écrit clarifie les choses pour les deux parties." },
+    ] },
+  { slug: "personnel-loge-ou-non-loge", locale: "fr", category: "Personnel de maison", title: "Personnel logé ou non logé : quelles différences ?", date: "2026-12-26",
+    excerpt: "Loger une personne facilite les horaires. Cela change aussi votre maison, et sa vie.",
+    blocks: [
+      { p: "La question se pose souvent pour des raisons pratiques : départ très tôt, enfant en bas âge, maison éloignée. La réponse dépend moins de votre budget que de la place que vous pouvez offrir." },
+      { h: "Quand le logement a du sens", ul: ["La maison est loin des transports", "Les horaires commencent très tôt ou finissent tard", "Vous disposez d’une vraie chambre, avec une porte qui ferme"] },
+      { h: "Quand il vaut mieux l’éviter", ul: ["L’espace proposé est un passage ou une buanderie", "Vous avez besoin d’intimité le soir", "Vous attendez une disponibilité permanente"] },
+      { h: "Ce qu’il faut offrir", p: "Une chambre fermée et aérée, un accès à une salle d’eau, des repas corrects, une connexion pour joindre sa famille. Ce sont des conditions de base, pas des faveurs." },
+      { h: "Ce qu’il faut écrire", p: "Heures de travail, pauses, jour de repos, visites, usage du téléphone, départs en congé. Le fait de dormir sur place ne transforme pas la nuit en temps de travail." },
+      { h: "L’option intermédiaire", p: "Un transport pris en charge ou des horaires décalés d’une heure règlent parfois la question sans changer l’organisation de la maison." },
+    ] },
+  { slug: "responsabilites-emploi-domestique-maroc", locale: "fr", category: "Vie au Maroc", title: "Comprendre les responsabilités liées à l’emploi domestique au Maroc", date: "2026-12-26",
+    draft: "À faire relire par un juriste avant publication. Source : loi 19-12, texte publié par le ministère de la Justice (adala.justice.gov.ma).",
+    excerpt: "Contrat, temps de travail, repos, congés : les grands principes de la loi 19-12.",
+    blocks: [
+      { p: "La loi 19-12 fixe les conditions de travail et d’emploi des travailleuses et travailleurs domestiques au Maroc." },
+      { h: "Un contrat écrit", p: "L’article 3 prévoit un contrat établi en trois exemplaires, dont l’un est déposé auprès de l’inspection du travail." },
+      { h: "Le temps de travail et le repos", ul: ["48 heures par semaine au maximum pour un adulte (article 13)", "Au moins 24 heures de repos continu par semaine (article 14)", "Au moins un jour et demi de congé payé par mois, après six mois de service continu (article 16)"] },
+      { h: "Le salaire", p: "L’article 19 fixe un plancher en espèces de 60 % du salaire minimum légal. La nourriture et le logement ne comptent pas dans ce montant." },
+      { h: "Le recours à une agence", p: "L’article 4 réserve l’intermédiation rémunérée aux agences de recrutement privées autorisées. Elle est interdite aux personnes physiques." },
+    ] },
+];
+export const categories = (l: Locale) => [...new Set(ARTICLES.filter((a) => a.locale === l && !a.draft).map((a) => a.category))];
+export const minutes = (b: Block[]) => Math.max(2, Math.round(b.map((x) => [x.h, x.p, ...(x.ul ?? [])].join(" ")).join(" ").split(/\s+/).length / 190));
+/** Format simple pour les articles du back-office : « ## » pour un titre, « - » pour une liste, ligne vide entre paragraphes. */
+export function parseBody(src: string): Block[] {
+  return src.replace(/\r/g, "").split(/\n{2,}/).map((c) => c.trim()).filter(Boolean).map((c) => {
+    if (c.startsWith("## ")) { const [h, ...rest] = c.split("\n"); const p = rest.join(" ").trim(); return { h: h.slice(3).trim(), ...(p ? { p } : {}) }; }
+    if (c.split("\n").every((l) => l.startsWith("- "))) return { ul: c.split("\n").map((l) => l.slice(2).trim()) };
+    return { p: c.replace(/\n/g, " ") };
+  });
+}
