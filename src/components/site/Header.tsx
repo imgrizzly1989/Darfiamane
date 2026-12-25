@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/domain";
 import type { UI } from "@/content/ui";
+import { features } from "@/config";
 import { Logo } from "./Logo";
 
 export function Header({ l, t, langs, journal }: { l: Locale; t: UI["nav"]; langs: Record<string, string[]>; journal: boolean }) {
@@ -37,7 +38,7 @@ export function Header({ l, t, langs, journal }: { l: Locale; t: UI["nav"]; lang
         <nav aria-label={t.menu} className="flex flex-col py-8">{items.map(([n, h]) => <Link key={h} href={`/${l}${h}`} onClick={() => dlg.current?.close()} className="py-1.5 font-serif text-[clamp(2.1rem,9vw,3.4rem)] leading-[1.15] hover:text-brass">{n}</Link>)}</nav>
         <div className="mt-auto grid gap-5 border-t border-ivory/25 py-7">
           <div className="flex flex-wrap gap-x-7 gap-y-2 font-semibold">
-            {([[t.contact, `/${l}/contact`], [t.signature, `/${l}/signature`], ...(journal ? [[t.journal, `/${l}/journal`]] : []), [t.partners, `/${l}/partenaires`], [t.space, "/connexion"]] as [string, string][]).map(([n, h]) => <Link key={h} href={h} className="py-1.5 hover:underline underline-offset-4">{n}</Link>)}
+            {([[t.contact, `/${l}/contact`], [t.signature, `/${l}/signature`], ...(journal ? [[t.journal, `/${l}/journal`]] : []), [t.partners, `/${l}/partenaires`], ...(features.espaces ? [[t.space, "/connexion"]] : [])] as [string, string][]).map(([n, h]) => <Link key={h} href={h} className="py-1.5 hover:underline underline-offset-4">{n}</Link>)}
           </div>
           {lang("-mx-1.5 flex gap-3")}
         </div>

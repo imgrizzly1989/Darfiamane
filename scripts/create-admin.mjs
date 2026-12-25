@@ -12,5 +12,5 @@ const [u] = await sql`insert into users (role, name, email) values ('super_admin
 if (!u) { console.error("Cette adresse existe déjà avec un autre rôle."); process.exit(1); }
 const token = randomBytes(32).toString("base64url");
 await sql`insert into access_links (token_hash, user_id, expires_at) values (${createHash("sha256").update(token).digest("hex")}, ${u.id}, now() + interval '24 hours')`;
-console.log(`Lien valable 24 h, à usage unique :\n${process.env.SITE_URL ?? "https://darfiamane.com"}/acces/${token}`);
+console.log(`Lien valable 24 h, à usage unique :\n${process.env.SITE_URL ?? "https://darfinamane.com"}/acces/${token}`);
 await sql.end();

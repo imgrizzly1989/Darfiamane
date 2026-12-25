@@ -1,6 +1,6 @@
 /** Réglages de l'entreprise. Une valeur nulle n'est jamais affichée : on ne publie rien qui ne soit confirmé. */
 /** SITE_URL, sinon le domaine de production connu de Vercel. */
-export const SITE_URL = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://darfiamane.com")).replace(/\/$/, "");
+export const SITE_URL = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://darfinamane.com")).replace(/\/$/, "");
 export const WHATSAPP = "212693607482";
 export const PHONE_DISPLAY = "+212 693 607 482";
 
@@ -9,6 +9,8 @@ export const features = {
   gouvernantes: false,
   /** Affiche le module chiffre d'affaires dans Operations. */
   facturation: true,
+  /** Lien « Mon espace » dans le menu et le pied de page. */
+  espaces: false,
 };
 
 export const company: { legalName: string | null; address: string | null; rc: string | null; ice: string | null; authorisation: string | null; cndp: string | null; email: string | null; publisher: string | null; host: string | null } = {

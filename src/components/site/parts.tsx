@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { CITIES, CITY_NAME, SERVICES, SERVICE_NAME, serviceSlug, type City, type Locale, type Service } from "@/lib/domain";
 import { UI } from "@/content/ui";
 import { MAP_PATH, MAP_POINTS } from "@/content/map";
-import { WHATSAPP, PHONE_DISPLAY, company } from "@/config";
+import { WHATSAPP, PHONE_DISPLAY, company, features } from "@/config";
 import { Mark } from "./Logo";
 import { waLink, waMessage } from "@/lib/wa";
 import nounou from "@/images/nounou.jpg"; import menage from "@/images/menage.jpg"; import chauffeur from "@/images/chauffeur.jpg";
@@ -72,7 +72,7 @@ export function Footer({ l, journal }: { l: Locale; journal: boolean }) {
         {col(t.nav.services, SERVICES.map((s) => [SERVICE_NAME[s][l], `/${l}/services/${serviceSlug(s, l)}`]))}
         {col(t.nav.cities, CITIES.map((c) => [CITY_NAME[c][l], `/${l}/${c}`]))}
         {col(t.footer.explore, [[t.nav.brand, `/${l}/a-propos`], [t.nav.signature, `/${l}/signature`], [t.nav.privilege, `/${l}/privilege`], [t.nav.standard, `/${l}/standard`], ...(journal ? [[t.nav.journal, `/${l}/journal`] as [string, string]] : [])])}
-        {col(t.footer.help, [[t.nav.contact, `/${l}/contact`], [t.nav.careers, `/${l}/carrieres`], [t.nav.partners, `/${l}/partenaires`], [t.nav.space, "/connexion"]])}
+        {col(t.footer.help, [[t.nav.contact, `/${l}/contact`], [t.nav.careers, `/${l}/carrieres`], [t.nav.partners, `/${l}/partenaires`], ...(features.espaces ? [[t.nav.space, "/connexion"] as [string, string]] : [])])}
       </nav></div>
     <div className="mt-16 flex flex-wrap justify-between gap-x-10 gap-y-3 border-t border-ivory/20 pt-7 text-[.92rem] text-sand"><p>{company.legalName ?? "Darfiamane"} {new Date().getFullYear()}. <a href={`tel:+${WHATSAPP}`} dir="ltr" className="underline-offset-4 hover:underline">{PHONE_DISPLAY}</a></p><p>{t.footer.photos}</p><p className="flex gap-6"><Link href={`/${l}/mentions-legales`} className="underline-offset-4 hover:underline">{t.footer.legal}</Link><Link href={`/${l}/confidentialite`} className="underline-offset-4 hover:underline">{t.footer.privacy}</Link></p></div>
   </div></footer>;
