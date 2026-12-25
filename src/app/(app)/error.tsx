@@ -1,0 +1,2 @@
+"use client";
+export default function E({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) { return <div className="wrap grid min-h-[70svh] content-center justify-items-start"><h1 className="d2">Cette action n’a pas abouti.</h1><p className="lead mt-4">Rien n’a été perdu. Réessayez, ou revenez en arrière.</p>{error.digest && <p className="hint mt-2">Code pour le support : {error.digest}</p>}<button className="btn mt-6" onClick={reset}>Réessayer</button></div>; }

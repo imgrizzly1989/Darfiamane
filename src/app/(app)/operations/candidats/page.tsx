@@ -1,0 +1,16 @@
+import Link from "next/link";
+import { requireStaff } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { can } from "@/lib/permissions";
+import { CITIES, CITY_NAME, SERVICE_NAME, type City, type Service } from "@/lib/domain";
+const ADM: Record<string, string> = { nouveau: "À étudier", en_etude: "En étude", valide: "Validé", refuse: "Non retenu", archive: "Archivé" };
+const AVL: Record<string, string> = { disponible: "Disponible", en_entretien: "En entretien", place: "Placé", indisponible: "Indisponible" };
+type Q = { ville?: string; metier?: string; dossier?: string; dispo?: string };
+export default async function Page({ searchParams }: { searchParams: Promise<Q> }) {
+  const u = await requireStaff("candidates.read"), q = await searchParams;
+  const rows = await db()`select c.*, (select count(*)::int from professional_references p where p.candidate_id = c.id and status = 'verifiee') refs, (select count(*)::int from candidates d where d.phone = c.phone) dup from candidates c where (${q.ville ?? ""} in ('', c.city)) and (${q.metier ?? ""} = '' or ${q.metier ?? ""} = any(c.trades)) and (${q.dossier ?? ""} in ('', c.admin_status)) and (${q.dispo ?? ""} in ('', c.availability_status)) order by c.created_at desc limit 400`;
+  const Sel = ({ n, l, o, v }: { n: string; l: string; o: [string, string][]; v?: string }) => <label><span className="lbl">{l}</span><select name={n} defaultValue={v ?? ""} className="field"><option value="">Tous</option>{o.map(([k, x]) => <option key={k} value={k}>{x}</option>)}</select></label>;
+  return <><div className="flex flex-wrap items-center justify-between gap-4"><h1>Candidats</h1>{can(u.role, "export") && can(u.role, "candidates.contact") && <div className="flex gap-4"><a className="link" href="/api/export?type=candidats&format=xlsx">Excel</a><a className="link" href="/api/export?type=candidats&format=csv">CSV</a></div>}</div>
+    <form className="my-6 grid items-end gap-3 sm:grid-cols-3 xl:grid-cols-5"><Sel n="ville" l="Ville" v={q.ville} o={CITIES.map((c) => [c, CITY_NAME[c].fr])} /><Sel n="metier" l="Métier" v={q.metier} o={Object.entries(SERVICE_NAME).map(([k, v]) => [k, v.fr])} /><Sel n="dossier" l="Dossier" v={q.dossier} o={Object.entries(ADM)} /><Sel n="dispo" l="Disponibilité" v={q.dispo} o={Object.entries(AVL)} /><button className="btn btn-line">Filtrer</button></form>
+    {rows.length ? <div className="overflow-x-auto"><table className="tbl"><thead><tr><th>Nom</th><th>Métiers</th><th>Ville</th><th>Expérience</th><th>Références</th><th>Dossier</th><th>Disponibilité</th></tr></thead><tbody>{rows.map((c) => <tr key={c.id}><td><Link className="link" href={`/operations/candidats/${c.id}`}>{c.first_name} {c.last_name}</Link>{c.dup > 1 && <span className="tag tag-alert ms-2">Doublon possible</span>}</td><td>{c.trades.map((t: Service) => SERVICE_NAME[t].fr).join(", ")}</td><td>{CITY_NAME[c.city as City].fr}</td><td>{c.years} ans</td><td>{c.refs ? `${c.refs} vérifiée${c.refs > 1 ? "s" : ""}` : "À vérifier"}</td><td><span className="tag">{ADM[c.admin_status]}</span></td><td>{AVL[c.availability_status]}</td></tr>)}</tbody></table></div> : <p className="panel">Aucun candidat ne correspond à ces filtres.</p>}</>;
+}

@@ -20,7 +20,7 @@ export function Header({ l, t, langs, journal }: { l: Locale; t: UI["nav"]; lang
   const lang = (cls: string, short?: boolean) => <nav aria-label={t.lang} className={cls}>{(["fr", "ar", "en"] as const).map((x) => <Link key={x} href={swap(x)} hrefLang={x} lang={short ? undefined : x} aria-label={x === "ar" ? "العربية" : x === "fr" ? "Français" : "English"} aria-current={x === l ? "true" : undefined} className="px-1.5 py-2 text-[.92rem] font-semibold opacity-65 hover:opacity-100 aria-[current]:opacity-100 aria-[current]:underline underline-offset-[.4em] decoration-brass">{short ? x.toUpperCase() : x === "ar" ? "العربية" : x === "fr" ? "Français" : "English"}</Link>)}</nav>;
   const tone = dark && !solid ? "text-ivory on-dark" : "text-forest";
   return <>
-    <header className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-500 ${tone} ${solid ? "bg-ivory shadow-[0_1px_0_var(--color-sand)]" : home ? "md:bg-gradient-to-b md:from-ivory md:from-25% md:to-ivory/0" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-500 ${tone} ${solid ? "bg-ivory shadow-[0_1px_0_var(--color-sand)]" : home ? "lg:bg-gradient-to-b lg:from-ivory lg:from-25% lg:to-ivory/0" : ""}`}>
       <div className="wrap flex h-[4.75rem] items-center justify-between gap-6">
         <Link href={`/${l}`} aria-label="Darfiamane" className="shrink-0"><Logo /></Link>
         <nav aria-label={t.menu} className="hidden gap-6 xl:flex">{items.map(([n, h]) => <Link key={h} href={`/${l}${h}`} aria-current={path === `/${l}${h}` ? "page" : undefined} className="py-2 text-[.95rem] font-semibold underline-offset-[.5em] decoration-brass hover:underline aria-[current]:underline">{n}</Link>)}</nav>

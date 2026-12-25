@@ -32,7 +32,7 @@
   button:disabled { cursor: not-allowed; opacity: .6; }
   [dir="rtl"] { --font-serif: var(--f-arabic), sans-serif; --font-sans: var(--f-arabic), var(--f-sans), sans-serif; }
   [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-weight: 420; letter-spacing: 0; line-height: 1.35; }
-  [dir="rtl"] :is(h1, h2, h3, span)[dir="ltr"] { font-family: var(--f-serif), serif; font-weight: 500; line-height: 1.08; }
+  [dir="rtl"] :is(h1, h2, h3, span)[dir="ltr"] { font-family: var(--f-serif), serif !important; font-weight: 500; line-height: 1.08; }
   [dir="rtl"] body { line-height: 1.85; }
 }
 
@@ -94,7 +94,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .threshold { animation: open 1.7s cubic-bezier(.7, 0, .15, 1) .15s backwards; }
   @keyframes open { from { clip-path: inset(16% 14% 0 58% round 50vw 50vw 0 0); } to { clip-path: inset(0 0 0 0 round 0 0 0 0); } }
-  @media (max-width: 47.99rem) { .threshold { animation: none; } }
+  @media (max-width: 63.99rem) { .threshold { animation: none; } }
   @supports (animation-timeline: view()) {
     .unveil { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
     @keyframes unveil { from { clip-path: inset(18% 0 0 0); } to { clip-path: inset(0); } }
@@ -103,3 +103,24 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }
+
+/* Darfiamane Operations et espaces privés : même palette, densité de travail. */
+@layer components {
+  .ops { font-size: .95rem; line-height: 1.5; }
+  .ops h1 { font-size: 2.1rem; line-height: 1.15; }
+  .ops h2 { font-size: 1.45rem; line-height: 1.2; }
+  .ops .field { min-height: 2.6rem; padding: .45rem .7rem; font-size: .95rem; }
+  .ops select.field { padding-inline-end: 2.2rem; background-position: right .8rem center; }
+  .ops .btn { min-height: 2.6rem; padding: .45rem 1.1rem; font-size: .95rem; }
+  .ops .lbl { font-size: .88rem; margin-bottom: .3rem; }
+  .ops .pick { min-height: 2.2rem; padding: .25rem .75rem; font-size: .9rem; }
+  .ops .check input { width: 1.1rem; height: 1.1rem; }
+  .panel { background: var(--color-white); border: 1px solid var(--color-sand); padding: 1.4rem; }
+  .tbl { width: 100%; border-collapse: collapse; background: var(--color-white); }
+  .tbl th { text-align: start; font-weight: 600; color: var(--color-mute); font-size: .86rem; padding: .7rem .9rem; border-bottom: 1px solid var(--color-sand); white-space: nowrap; }
+  .tbl td { padding: .75rem .9rem; border-bottom: 1px solid var(--color-linen); vertical-align: top; }
+  .tbl tbody tr:hover { background: var(--color-ivory); }
+  .tag { display: inline-block; padding: .1rem .55rem; font-size: .82rem; font-weight: 600; background: var(--color-linen); color: var(--color-forest); white-space: nowrap; }
+  .tag-dark { background: var(--color-forest); color: var(--color-ivory); }
+  .tag-alert { background: #f3dfd9; color: var(--color-alert); }
+}

@@ -10,7 +10,7 @@ export const features = {
   /** Affiche le module chiffre d'affaires dans Operations. */
   facturation: true,
   /** Lien « Mon espace » dans le menu et le pied de page. */
-  espaces: false,
+  espaces: true,
 };
 
 export const company: { legalName: string | null; address: string | null; rc: string | null; ice: string | null; authorisation: string | null; cndp: string | null; email: string | null; publisher: string | null; host: string | null } = {

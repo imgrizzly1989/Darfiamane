@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Darfiamane
 
-## Getting Started
+Site public (FR, AR, EN), Darfiamane Operations (CRM), espaces client et candidat, assistant WhatsApp.
+Next.js 16, TypeScript strict, Tailwind CSS 4, PostgreSQL.
 
-First, run the development server:
+## Démarrer
 
 ```bash
+npm install
+cp .env.example .env.local     # renseigner DATABASE_URL
+npm run db:migrate             # crée ou met à jour les tables, sans risque de le relancer
+npm run admin:create -- "Nom" email@exemple.com   # affiche un lien à usage unique
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sur Vercel, chaque mise en ligne applique `db/schema.sql` automatiquement dès que `POSTGRES_URL` ou `DATABASE_URL` existe.
+Sans base, le site public fonctionne et les formulaires proposent l'envoi par WhatsApp.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Où modifier quoi
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Sujet | Fichier |
+| --- | --- |
+| Domaine, téléphone, raison sociale, autorisation, CNDP | `src/config.ts` |
+| Activer les gouvernantes | `src/config.ts`, `features.gouvernantes` |
+| Textes du site | `src/content/ui.ts`, `services.ts`, `cities.ts` |
+| Questions du Personal Match | `src/content/questions.ts` |
+| Rôles et droits | `src/lib/permissions.ts` |
+| Rapprochement demandes et candidats | `src/lib/matching.ts` |
+| Couleurs, typographie, composants | `src/app/globals.css` |
 
-## Learn More
+## WhatsApp Business Platform
 
-To learn more about Next.js, take a look at the following resources:
+Webhook : `https://<domaine>/api/whatsapp/webhook`, événement `messages`. Renseigner les quatre variables `WHATSAPP_*`.
+L'assistant répond seulement aux conversations ouvertes par la personne et passe la main à un conseiller sur demande.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Sécurité
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Mots de passe : scrypt. Sessions et liens d'accès : seul le hachage est stocké.
+- RLS activé sans politique : l'API publique de Supabase ne lit aucune table.
+- Dossiers Privilege filtrés dans chaque requête et consultations tracées. Journal d'audit en ajout seul.
+- Documents stockés en base, servis après contrôle des droits.

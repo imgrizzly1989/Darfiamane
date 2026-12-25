@@ -25,16 +25,16 @@ export default async function Home({ params }: P) {
   return <>
     <Ld json={graph(orgLd(), { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Darfiamane", inLanguage: ["fr", "ar", "en"], publisher: { "@id": `${SITE_URL}/#organization` } }, faqLd(faq))} />
 
-    <section className="relative md:min-h-[min(100svh,64rem)]">
-      <div className="threshold absolute inset-0 hidden md:block rtl:-scale-x-100"><Image src={cour} alt={t.hero.alt} fill preload sizes="100vw" quality={80} className="object-cover object-[78%_50%]" /></div>
-      <div className="wrap relative flex flex-col justify-end pt-32 pb-10 md:min-h-[min(100svh,64rem)] md:pt-36 md:pb-20">
+    <section className="relative lg:min-h-[min(100svh,64rem)]">
+      <div className="threshold absolute inset-0 hidden lg:block rtl:-scale-x-100"><Image src={cour} alt={t.hero.alt} fill preload sizes="100vw" quality={80} className="object-cover object-[86%_50%] xl:object-[78%_50%]" /></div>
+      <div className="wrap relative flex flex-col justify-end pt-32 pb-10 lg:min-h-[min(100svh,64rem)] lg:pt-36 lg:pb-20">
         <p className="text-[.85rem] font-semibold tracking-[.08em] text-forest rtl:tracking-normal">{t.hero.eyebrow}</p>
-        <h1 className="d1 mt-5 md:max-w-[10.500em]">{t.hero.title.map((x) => <span key={x} className="block">{x}</span>)}</h1>
-        <p className="lead mt-7 max-w-[33rem] text-ink">{t.hero.text}</p>
+        <h1 className="d1 mt-5 lg:max-w-[10.500em] lg:max-xl:max-w-[48%] lg:max-xl:text-[clamp(2.500rem,5.200vw,4rem)]">{t.hero.title.map((x) => <span key={x} className="block">{x}</span>)}</h1>
+        <p className="lead mt-7 max-w-[33rem] text-ink lg:max-xl:max-w-[42%]">{t.hero.text}</p>
         <div className="mt-9 flex flex-wrap gap-4"><Link href={`/${l}/recherche`} className="btn">{t.nav.find}</Link><Link href={`/${l}/a-propos`} className="btn btn-line">{t.hero.cta2}</Link></div>
         <p className="mt-10 font-semibold text-forest">{(["casablanca", "rabat", "marrakech", "tanger"] as const).map((c) => CITY_NAME[c][l]).join(" — ")}</p>
       </div>
-      <div className="arch relative mx-5 aspect-[4/5] md:hidden"><Image src={courM} alt={t.hero.alt} fill sizes="100vw" quality={72} className="object-cover" /></div>
+      <div className="arch relative mx-5 aspect-[4/5] md:mx-auto md:max-w-[34rem] lg:hidden"><Image src={courM} alt={t.hero.alt} fill sizes="(min-width:48rem) 34rem, 100vw" quality={72} className="object-cover" /></div>
     </section>
 
     <section className="on-dark bg-forest text-ivory"><form action={`/${l}/recherche`} className="wrap py-12 md:py-14">

@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { requireStaff } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { CITY_NAME, SERVICE_NAME, type City, type Service } from "@/lib/domain";
+import { seesPrivilege } from "@/lib/ops-data";
+export default async function Page({ searchParams }: { searchParams: Promise<{ jours?: string }> }) {
+  const u = await requireStaff("reports.read"), n = [30, 90, 365].includes(Number((await searchParams).jours)) ? Number((await searchParams).jours) : 90, sql = db(), since = new Date(Date.now() - n * 864e5), vip = seesPrivilege(u);
+  const agg = sql`count(*)::int n, count(*) filter (where exists (select 1 from interviews i where i.request_id = r.id))::int e, count(*) filter (where exists (select 1 from placements p where p.request_id = r.id))::int p, avg(extract(epoch from first_contact_at - r.created_at) / 3600) d`, cond = sql`r.created_at > ${since} and (r.tier <> 'privilege' or ${vip})`;
+  const [city, serv, team] = await Promise.all([sql`select r.city k, ${agg} from client_requests r where ${cond} group by 1 order by n desc`, sql`select r.service k, ${agg} from client_requests r where ${cond} group by 1 order by n desc`, sql`select coalesce(a.name, 'Non attribuées') k, ${agg} from client_requests r left join users a on a.id = r.assigned_to where ${cond} group by 1 order by n desc`]);
+  const T = ({ t, rows, name }: { t: string; rows: readonly Record<string, any>[]; name: (k: string) => string }) => <section className="mt-8"><h2 className="mb-3">{t}</h2><div className="overflow-x-auto"><table className="tbl"><thead><tr><th>{t.replace("Par ", "")}</th><th>Demandes</th><th>Avec entretien</th><th>Placements</th><th>Conversion</th><th>Premier contact</th></tr></thead><tbody>{rows.map((r) => <tr key={r.k}><td>{name(r.k)}</td><td>{r.n}</td><td>{r.e}</td><td>{r.p}</td><td>{Math.round((r.p / r.n) * 100)} %</td><td>{r.d == null ? "" : Number(r.d) < 1 ? "moins de 1 h" : `${Math.round(Number(r.d))} h`}</td></tr>)}{!rows.length && <tr><td colSpan={6}>Aucune demande sur cette période.</td></tr>}</tbody></table></div></section>; // eslint-disable-line
+  return <><div className="flex flex-wrap items-center justify-between gap-4"><h1>Rapports sur {n} jours</h1><nav className="flex gap-4">{[30, 90, 365].map((x) => <Link key={x} className="link" href={`?jours=${x}`}>{x} jours</Link>)}</nav></div><T t="Par ville" rows={city} name={(k) => CITY_NAME[k as City].fr} /><T t="Par métier" rows={serv} name={(k) => SERVICE_NAME[k as Service].fr} /><T t="Par collaborateur" rows={team} name={(k) => k} /></>;
+}

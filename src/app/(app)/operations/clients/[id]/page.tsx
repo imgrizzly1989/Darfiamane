@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { requireStaff } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { can } from "@/lib/permissions";
+import { CITY_NAME, SERVICE_NAME, STAGE_LABEL, type City, type Service, type Stage } from "@/lib/domain";
+import { fmtDate, fmtMad, fmtTime, seesPrivilege } from "@/lib/ops-data";
+import { Submit } from "@/components/app/client";
+import { notFound } from "next/navigation";
+import { audit } from "@/lib/db";
+import { AccessLink } from "@/components/app/client";
+import * as act from "@/lib/ops-actions";
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params, u = await requireStaff("clients.read"), sql = db(); if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
+  const [c] = await sql`select * from clients where id = ${id} and (tier <> 'privilege' or ${seesPrivilege(u)})`; if (!c) notFound();
+  if (c.tier === "privilege") await audit(u.id, "privilege.consulte", "clients", id);
+  const write = can(u.role, "clients.write"), seeDocs = can(u.role, "documents.read");
+  const [rs, nt, docs, qs, usr] = await Promise.all([sql`select * from client_requests where client_id = ${id} order by created_at desc`, sql`select n.*, x.name from notes n left join users x on x.id = n.author_id where entity = 'client' and entity_id = ${id} order by n.id desc`, seeDocs ? sql`select id, name, kind, created_at from documents where client_id = ${id} order by created_at desc` : [], can(u.role, "quotes.read") ? sql`select q.* from quotes q join client_requests r on r.id = q.request_id where r.client_id = ${id} order by q.created_at desc` : [], sql`select last_login_at, password_hash is not null ready from users where client_id = ${id}`]);
+  return <><h1>{c.name}</h1><p className="mt-1">+{c.phone} {c.tier === "privilege" && <span className="tag tag-dark">Privilege</span>}</p><div className="mt-6 grid gap-6 xl:grid-cols-[1.500fr_1fr]"><div className="grid content-start gap-6">
+    <section className="panel"><h2>Demandes</h2><ul className="mt-3 grid gap-2">{rs.map((r) => <li key={r.id}><Link className="link" href={`/operations/demandes/${r.id}`}>{r.ref}</Link> {SERVICE_NAME[r.service as Service].fr}, {CITY_NAME[r.city as City].fr} <span className="text-mute">{STAGE_LABEL[r.stage as Stage]}, {fmtDate(r.created_at)}</span></li>)}</ul></section>
+    {qs.length > 0 && <section className="panel"><h2>Devis</h2><ul className="mt-3 grid gap-2">{qs.map((q) => <li key={q.id}>{q.ref}, {q.label}, {fmtMad(q.amount_mad)} <span className="tag">{q.status}</span></li>)}</ul></section>}
+    {write && <section className="panel"><h2>Fiche</h2><form action={act.saveClient} className="mt-4 grid gap-4 md:grid-cols-2"><input type="hidden" name="id" value={id} /><label><span className="lbl">Nom</span><input name="name" required defaultValue={c.name} className="field" /></label><label><span className="lbl">E-mail</span><input name="email" type="email" defaultValue={c.email ?? ""} className="field" /></label><label><span className="lbl">Contact préféré</span><select name="contact_pref" defaultValue={c.contact_pref} className="field"><option value="whatsapp">WhatsApp</option><option value="telephone">Téléphone</option><option value="email">E-mail</option></select></label><label className="md:col-span-2"><span className="lbl">Préférences professionnelles</span><textarea name="preferences" rows={3} defaultValue={c.preferences ?? ""} className="field" /></label><div><Submit>Enregistrer</Submit></div></form></section>}
+  </div><div className="grid content-start gap-6">
+    <section className="panel"><h2>Espace client</h2><p className="mt-2 mb-4 text-mute">{usr[0]?.ready ? `Actif${usr[0].last_login_at ? `, dernière visite le ${fmtDate(usr[0].last_login_at)}` : ""}.` : "Pas encore ouvert."} Vérifiez l’identité de la personne avant de transmettre un lien.</p>{write && <AccessLink kind="client" id={id} />}<Link className="link mt-4 inline-block" href={`/operations/messages?client=${id}`}>Ouvrir la conversation</Link></section>
+    {seeDocs && <section className="panel"><h2>Documents</h2><ul className="mt-3 grid gap-2">{docs.map((d) => <li key={d.id}><a className="link" href={`/api/documents/${d.id}`}>{d.name}</a> <span className="text-mute">{d.kind}, {fmtDate(d.created_at)}</span></li>)}</ul><form action={act.staffUpload} className="mt-4 grid gap-3"><input type="hidden" name="client" value={id} /><input name="file" type="file" required aria-label="Fichier" accept="application/pdf,image/jpeg,image/png" className="field" /><select name="kind" aria-label="Type" className="field"><option value="contrat">Contrat</option><option value="autre">Autre</option></select><label className="check"><input type="checkbox" name="visible" />Visible par le client</label><Submit className="btn btn-line justify-self-start">Ajouter</Submit></form></section>}
+    <section className="panel"><h2>Notes internes</h2>{write && <form action={act.addNote} className="mt-3 grid gap-2"><input type="hidden" name="entity" value="client" /><input type="hidden" name="id" value={id} /><textarea name="body" rows={2} required aria-label="Nouvelle note" className="field" /><Submit className="btn btn-line justify-self-start">Ajouter</Submit></form>}<ul className="mt-4 grid gap-3">{nt.map((n) => <li key={n.id}><p className="whitespace-pre-line">{n.body}</p><p className="hint">{n.name}, {fmtTime(n.created_at)}</p></li>)}</ul></section>
+  </div></div></>;
+}

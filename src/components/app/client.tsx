@@ -1,0 +1,45 @@
+"use client";
+import { useActionState, useState, useTransition, type ReactNode } from "react";
+import { useFormStatus } from "react-dom";
+import Link from "next/link";
+import { STAGES, STAGE_LABEL, type Stage } from "@/lib/domain";
+import { accessLink, saveUser, setStage, type LinkState } from "@/lib/ops-actions";
+import { login, setPassword, type FormState } from "@/lib/session-actions";
+import { uploadDocument } from "@/lib/portal-actions";
+import type { Portal } from "@/content/portal";
+
+export function Submit({ children, className = "btn", confirm: c }: { children: ReactNode; className?: string; confirm?: string }) { const { pending } = useFormStatus(); return <button className={className} disabled={pending} onClick={(e) => { if (c && !window.confirm(c)) e.preventDefault(); }}>{children}</button>; }
+export function AutoSelect({ name, value, options, label }: { name: string; value: string; options: [string, string][]; label: string }) { return <select name={name} aria-label={label} defaultValue={value} key={value} className="field" onChange={(e) => e.currentTarget.form?.requestSubmit()}>{options.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>; }
+
+export function LoginForm({ t }: { t: Portal }) {
+  const [s, a, busy] = useActionState<FormState, FormData>(login, null);
+  return <form action={a} className="grid gap-5"><label><span className="lbl">{t.id}</span><input name="id" className="field" autoComplete="username" required dir="ltr" /></label><label><span className="lbl">{t.pw}</span><input name="password" type="password" className="field" autoComplete="current-password" required dir="ltr" /></label>{s?.error && <p role="alert" className="err">{t.errs[s.error]}</p>}<button className="btn" disabled={busy}>{t.enter}</button><p className="hint">{t.forgot}</p></form>;
+}
+export function PasswordForm({ t, token }: { t: Portal; token: string }) {
+  const [s, a, busy] = useActionState<FormState, FormData>(setPassword, null);
+  return <form action={a} className="grid gap-5"><input type="hidden" name="token" value={token} /><label><span className="lbl">{t.pw}</span><input name="password" type="password" minLength={10} className="field" autoComplete="new-password" required dir="ltr" /></label><label><span className="lbl">{t.pw2}</span><input name="password2" type="password" className="field" autoComplete="new-password" required dir="ltr" /></label>{s?.error && <p role="alert" className="err">{t.errs[s.error]}</p>}<button className="btn" disabled={busy}>{t.open}</button></form>;
+}
+export function Upload({ t }: { t: Portal }) {
+  const [s, a, busy] = useActionState(uploadDocument, null);
+  return <form action={a} className="grid gap-3"><label><span className="lbl">{t.addDoc}</span><input name="file" type="file" required accept="application/pdf,image/jpeg,image/png" className="field" /></label><p className="hint">{t.docHint}</p>{s?.error && <p role="alert" className="err">{t.docErr}</p>}<button className="btn btn-line justify-self-start" disabled={busy}>{t.send}</button></form>;
+}
+function LinkBox({ s }: { s: LinkState }) { const [ok, setOk] = useState(false); if (!s) return null; if (s.error) return <p role="alert" className="err">{s.error}</p>; return <div className="mt-3 grid gap-2" role="status"><p className="hint">Lien valable 72 h, une seule utilisation. Transmettez-le uniquement à cette personne.</p><input readOnly value={s.url} className="field" onFocus={(e) => e.currentTarget.select()} aria-label="Lien d’accès" /><button type="button" className="btn btn-line justify-self-start" onClick={() => navigator.clipboard.writeText(s.url!).then(() => setOk(true), () => {})}>{ok ? "Lien copié" : "Copier le lien"}</button></div>; }
+export function AccessLink({ kind, id }: { kind: "client" | "candidate" | "user"; id: string }) { const [s, a, busy] = useActionState<LinkState, FormData>(accessLink, null); return <form action={a}><input type="hidden" name="kind" value={kind} /><input type="hidden" name="id" value={id} /><button className="btn btn-line" disabled={busy}>Créer un lien d’accès</button><LinkBox s={s} /></form>; }
+export function NewUser({ roles }: { roles: [string, string][] }) { const [s, a, busy] = useActionState<LinkState, FormData>(saveUser, null); return <form action={a} className="grid items-end gap-4 md:grid-cols-4"><label><span className="lbl">Nom</span><input name="name" className="field" required /></label><label><span className="lbl">E-mail</span><input name="email" type="email" className="field" required /></label><label><span className="lbl">Rôle</span><select name="role" className="field" defaultValue="commercial">{roles.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label><button className="btn" disabled={busy}>Ajouter</button><div className="md:col-span-4"><LinkBox s={s} /></div></form>; }
+export function EditUser({ id, role, active, roles }: { id: string; role: string; active: boolean; roles: [string, string][] }) { const [s, a, busy] = useActionState<LinkState, FormData>(saveUser, null); return <form action={a} className="flex flex-wrap items-center gap-3"><input type="hidden" name="id" value={id} /><select name="role" aria-label="Rôle" className="field !w-auto" defaultValue={role}>{roles.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select><label className="check"><input type="checkbox" name="active" defaultChecked={active} />Actif</label><button className="link" disabled={busy}>Enregistrer</button>{s?.error && <p className="err">{s.error}</p>}</form>; }
+
+export type Card = { id: string; ref: string; name: string; service: string; city: string; stage: Stage; tier: string; assignee: string | null; late: boolean };
+export function Kanban({ cards: init, write }: { cards: Card[]; write: boolean }) {
+  const [cards, set] = useState(init), [prev, setPrev] = useState(init), [over, setOver] = useState(""), [err, setErr] = useState(""), [, go] = useTransition();
+  if (prev !== init) { setPrev(init); set(init); }
+  const move = (id: string, stage: Stage) => { const before = cards; setErr(""); set((c) => c.map((x) => (x.id === id ? { ...x, stage } : x))); go(async () => { try { await setStage(id, stage); } catch { set(before); setErr("Le déplacement n’a pas été enregistré. Réessayez."); } }); };
+  return <>{err && <p role="alert" className="err mb-3">{err}</p>}<div className="flex gap-3 overflow-x-auto pb-4">{STAGES.map((s) => { const list = cards.filter((c) => c.stage === s); return <section key={s} aria-label={STAGE_LABEL[s]} onDragOver={(e) => { if (write) { e.preventDefault(); setOver(s); } }} onDragLeave={() => setOver("")} onDrop={(e) => { setOver(""); const id = e.dataTransfer.getData("text/plain"); if (write && id) move(id, s); }} className={`w-64 shrink-0 p-3 transition-colors ${over === s ? "bg-sand" : "bg-linen"}`}>
+    <h2 className="!font-sans !text-[.92rem] !font-semibold !tracking-normal">{STAGE_LABEL[s]} <span className="font-normal text-mute">{list.length}</span></h2>
+    <ul className="mt-3 grid min-h-16 content-start gap-2.5">{list.map((c) => <li key={c.id} draggable={write} onDragStart={(e) => e.dataTransfer.setData("text/plain", c.id)} className={`border bg-white p-3 ${write ? "cursor-grab active:cursor-grabbing" : ""} ${c.tier === "privilege" ? "border-brass" : "border-sand"}`}>
+      <Link href={`/operations/demandes/${c.id}`} className="font-semibold text-forest hover:underline" draggable={false}>{c.name}</Link><p className="text-[.88rem]">{c.service}, {c.city}</p><p className="mt-1 text-[.82rem] text-mute">{c.ref}</p><p className="mt-1.5 flex flex-wrap gap-1.5">{c.tier === "privilege" && <span className="tag tag-dark">Privilege</span>}{c.late && <span className="tag tag-alert">À relancer</span>}{c.assignee && <span className="tag">{c.assignee}</span>}</p>
+      {write && <label className="mt-2 block"><span className="sr-only">Changer l’étape de {c.ref}</span><select className="w-full bg-transparent text-[.84rem] text-mute" value={c.stage} onChange={(e) => move(c.id, e.target.value as Stage)}>{STAGES.map((x) => <option key={x} value={x}>{STAGE_LABEL[x]}</option>)}</select></label>}</li>)}</ul></section>; })}</div></>;
+}
+export function Reply({ templates, vars, action, children }: { templates: { title: string; body: string }[]; vars: Record<string, string>; action: (fd: FormData) => Promise<void>; children: ReactNode }) {
+  const [b, setB] = useState("");
+  return <form action={async (fd) => { await action(fd); setB(""); }} className="grid gap-3">{children}{templates.length > 0 && <select aria-label="Modèle de message" className="field" value="" onChange={(e) => { const t = templates[Number(e.target.value)]; if (t) setB(t.body.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m)); }}><option value="">Insérer un modèle</option>{templates.map((t, i) => <option key={i} value={i}>{t.title}</option>)}</select>}<textarea name="body" required rows={4} className="field" value={b} onChange={(e) => setB(e.target.value)} aria-label="Message" /><Submit>Envoyer</Submit></form>;
+}
