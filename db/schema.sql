@@ -2,6 +2,8 @@
 -- Idempotent : peut être rejoué sans risque.
 create extension if not exists pgcrypto;
 
+create table if not exists app_meta (key text primary key, value text not null);
+
 create table if not exists roles (key text primary key, label text not null, staff boolean not null);
 insert into roles values
  ('super_admin','Super administrateur',true),('direction','Direction',true),
@@ -173,8 +175,9 @@ create table if not exists audit_log (
   created_at timestamptz not null default now());
 create index if not exists audit_entity on audit_log(entity, entity_id);
 create or replace function audit_log_immutable() returns trigger language plpgsql as $$ begin raise exception 'Le journal d''audit est en ajout seul'; end $$;
-drop trigger if exists audit_log_ro on audit_log;
+do $$ begin if not exists (select 1 from pg_trigger where tgname = 'audit_log_ro') then
 create trigger audit_log_ro before update or delete on audit_log for each row execute function audit_log_immutable();
+end if; end $$;
 
 create table if not exists wa_conversations (
   wa_id text primary key, locale text not null default 'fr', step text not null default 'start', data jsonb not null default '{}',
@@ -185,8 +188,8 @@ create table if not exists rate_limits (key text primary key, n int not null, re
 -- L'application se connecte avec le propriétaire des tables. RLS activé sans politique :
 -- l'API publique de Supabase (clés anon / authenticated) ne peut donc lire aucune table.
 do $$ declare t text; begin
-  for t in select tablename from pg_tables where schemaname = 'public' and tablename in
-   ('roles','cities','services','clients','candidates','candidate_skills','professional_references','users','sessions','access_links','ref_counters',
+  for t in select tablename from pg_tables where schemaname = 'public' and not rowsecurity and tablename in
+   ('app_meta','roles','cities','services','clients','candidates','candidate_skills','professional_references','users','sessions','access_links','ref_counters',
     'client_requests','request_events','matches','interviews','placements','evaluations','quotes','messages','notes','documents','testimonials',
     'partner_requests','data_requests','notifications','notification_reads','message_templates','articles','audit_log','wa_conversations','rate_limits')
   loop execute format('alter table public.%I enable row level security', t); end loop; end $$;
