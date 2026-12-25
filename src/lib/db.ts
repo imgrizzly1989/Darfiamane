@@ -8,8 +8,8 @@ export const dbReady = () => Boolean(url());
 export function db(): postgres.Sql {
   if (!url()) throw new Error("Base de données non configurée");
   const local = /@(localhost|127\.0\.0\.1)/.test(url());
-  // prepare:false : compatible avec le pooler transactionnel de Supabase
-  return (g.__sql ??= postgres(url().split("?")[0], { ssl: local ? false : "require", max: 5, idle_timeout: 20, prepare: false, onnotice: () => {} }));
+  // prepare:false et max_pipeline:1 : le pooler transactionnel de Supabase se fige si plusieurs requêtes partagent une connexion.
+  return (g.__sql ??= postgres(url().split("?")[0], { ssl: local ? false : "require", max: 5, max_pipeline: 1, idle_timeout: 20, connect_timeout: 10, prepare: false, onnotice: () => {} }));
 }
 
 export async function audit(userId: string | null, action: string, entity?: string, entityId?: string, data?: Record<string, unknown>) {
