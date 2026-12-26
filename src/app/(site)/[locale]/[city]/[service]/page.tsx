@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { CITIES, CITY_NAME, LOCALES, SEARCH_NAME, SERVICES, SERVICE_NAME, isCity, serviceFromSlug, serviceSlug, type Locale } from "@/lib/domain";
+import { CITIES, CITY_NAME, LOCALES, SEARCH_NAME, SERVICES, SERVICE_NAME, TITLE_NAME, isCity, serviceFromSlug, serviceSlug, type Locale } from "@/lib/domain";
 import { CITY_CONTENT, cityService } from "@/content/cities";
 import { cityFaq } from "@/content/city-faq";
 import { SERVICE_CONTENT } from "@/content/services";
@@ -23,7 +23,7 @@ const DESC: Record<Locale, (t: string, a: string) => string> = {
 };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { l, city, s, c } = await load(params);
-  return meta(l, Object.fromEntries(LOCALES.filter((x) => cityService(x, city, s)).map((x) => [x, `/${x}/${city}/${serviceSlug(s, x)}`])), `${T(l, s, city)}${AGENCY[l]}`, DESC[l](T(l, s, city), CITY_CONTENT[city][l].areas.split(l === "ar" ? "، " : ", ").slice(0, 3).join(l === "ar" ? "، " : ", ")));
+  return meta(l, Object.fromEntries(LOCALES.filter((x) => cityService(x, city, s)).map((x) => [x, `/${x}/${city}/${serviceSlug(s, x)}`])), `${TITLE_NAME[s][l]} ${UI[l].service.inCity} ${CITY_NAME[city][l]}${s === "jardin" && l === "fr" ? " : jardinage et entretien" : AGENCY[l]}`, DESC[l](T(l, s, city), CITY_CONTENT[city][l].areas.split(l === "ar" ? "، " : ", ").slice(0, 3).join(l === "ar" ? "، " : ", ")));
 }
 export default async function Page({ params }: P) {
   const { l, city, s, c } = await load(params), t = UI[l], u = t.service, faq = l === "fr" ? cityFaq(city, s) : [], title = T(l, s, city), path = `/${l}/${city}/${serviceSlug(s, l)}`;

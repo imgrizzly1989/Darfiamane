@@ -9,7 +9,7 @@ export const SERVICE_CONTENT: Record<Service, L10n<ServiceContent>> = {
   nounou: {
     fr: {
       tagline: "Grandir en toute confiance.", h1: "Une nounou à qui confier ce que vous avez de plus précieux.",
-      metaTitle: "Nounou à domicile au Maroc", metaDesc: "Trouvez une nounou à domicile à Casablanca, Rabat, Marrakech ou Tanger. Recherche personnalisée selon l’âge de vos enfants, vos horaires et vos langues.",
+      metaTitle: "Nounou et baby-sitter à domicile au Maroc", metaDesc: "Trouvez une nounou ou une baby-sitter à Casablanca, Rabat, Marrakech ou Tanger. Recherche personnalisée selon l’âge de vos enfants, vos horaires et vos langues.",
       intro: [
         "Confier son enfant demande plus qu’un bon curriculum vitæ. Il faut une présence calme, des gestes sûrs et une personne qui sache vous raconter la journée le soir venu.",
         "Nous partons de votre enfant : son âge, son rythme, ses habitudes. La recherche se construit autour de lui, puis autour de vos horaires.",
@@ -37,7 +37,7 @@ export const SERVICE_CONTENT: Record<Service, L10n<ServiceContent>> = {
     },
     en: {
       tagline: "Growing up with confidence.", h1: "A nanny you can trust with what matters most.",
-      metaTitle: "Nanny agency in Morocco", metaDesc: "Find a nanny in Casablanca, Rabat, Marrakech or Tangier. A personal search based on your children’s ages, your schedule and the languages spoken at home.",
+      metaTitle: "Nanny and babysitter agency in Morocco", metaDesc: "Find a nanny in Casablanca, Rabat, Marrakech or Tangier. A personal search based on your children’s ages, your schedule and the languages spoken at home.",
       intro: ["Leaving your child with someone takes more than a good CV. It takes a calm presence, safe hands and a person who can tell you how the day really went.", "We start with your child: their age, rhythm and habits. The search is built around them, then around your schedule."],
       seek: ["Real experience with your children’s ages", "Patience and gentle authority", "Clear communication with parents", "Professional references we can check", "The languages your home needs"],
       missions: ["Care for infants and young children", "Morning routines, bath, meals and bedtime", "School runs and homework", "Play, reading and outings", "Care of the child’s belongings"],

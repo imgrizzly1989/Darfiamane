@@ -33,6 +33,10 @@ export const SEARCH_NAME: Record<Service, L10n> = { ...SERVICE_NAME,
   menage: { ...SERVICE_NAME.menage, fr: "Femme de ménage" },
   cuisine: { ...SERVICE_NAME.cuisine, fr: "Cuisinière à domicile" },
 };
+/** Titre de l'onglet et du résultat Google : ajoute le second mot le plus recherché du métier. */
+export const TITLE_NAME: Record<Service, L10n> = { ...SEARCH_NAME,
+  nounou: { fr: "Nounou et baby-sitter", ar: "مربية وجليسة أطفال", en: "Nanny and babysitter" },
+};
 const SLUG_FR: Record<Service, string> = { nounou: "nounou", menage: "femme-de-menage", chauffeur: "chauffeur-prive", cuisine: "cuisiniere", jardin: "jardinier", gouvernante: "gouvernante" };
 const SLUG_EN: Record<Service, string> = { nounou: "nanny", menage: "housekeeper", chauffeur: "private-chauffeur", cuisine: "private-cook", jardin: "gardener", gouvernante: "house-manager" };
 export const serviceSlug = (s: Service, l: Locale) => (l === "fr" ? SLUG_FR : SLUG_EN)[s];

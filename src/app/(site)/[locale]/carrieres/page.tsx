@@ -7,7 +7,7 @@ type P = { params: Promise<{ locale: Locale }> };
 import { PageHead, Photo } from "@/components/site/parts";
 import { CandidateForm } from "@/components/forms/CandidateForm";
 import mains from "@/images/mains.jpg";
-export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/carrieres"), t.nav.careers, t.careers.lead); }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/carrieres"), { fr: "Emploi nounou, femme de ménage, chauffeur", ar: "عمل: مربية، عاملة منزلية، سائق", en: "Jobs for nannies, housekeepers, chauffeurs" }[l], t.careers.lead); }
 export default async function Page({ params }: P) {
   const { locale: l } = await params, c = UI[l].careers;
   return <><PageHead title={c.h1} lead={c.lead}><p className="mt-10"><a className="btn" href="#candidature">{c.form}</a></p></PageHead>
