@@ -13,9 +13,11 @@ export function articles(l: Locale): Promise<PubArticle[]> {
   return once.get(l)!;
 }
 async function load(l: Locale): Promise<PubArticle[]> {
+  /* Espace insécable avant : ; ? ! et autour des guillemets : jamais de signe seul en début de ligne. */
+  const nb = <T,>(v: T): T => l === "fr" ? JSON.parse(JSON.stringify(v).replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0")) : v;
   const own = ARTICLES.filter((a) => a.locale === l && !a.draft).map((a) => ({ ...a, minutes: minutes(a.blocks) }));
   const rows = await safe(async () => (await db()`select slug, category, title, excerpt, body, published_at from articles where locale = ${l} and status = 'publie' order by published_at desc`).map((r) => { const blocks = parseBody(r.body); return { slug: r.slug, category: r.category, title: r.title, excerpt: r.excerpt, date: new Date(r.published_at).toISOString().slice(0, 10), blocks, minutes: minutes(blocks) }; }), []);
   const seen = new Set(rows.map((r) => r.slug));
-  return [...rows, ...own.filter((a) => !seen.has(a.slug))];
+  return nb([...rows, ...own.filter((a) => !seen.has(a.slug))]);
 }
 export const testimonials = () => safe(async () => (await db()<{ id: string; comment: string; display_name: string | null }[]>`select id, comment, display_name from testimonials where status = 'publie' and publish_consent and comment is not null order by created_at desc limit 3`) as { id: string; comment: string; display_name: string | null }[], []);
