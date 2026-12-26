@@ -163,6 +163,13 @@ select * from (values
  ('First contact','en','Hello {nom}, this is Darfiamane. We have received your request {ref}. When would be a good time for a short call?'),
  ('أول اتصال','ar','السلام عليكم {nom}، معكم دارفيامان. توصلنا بطلبكم {ref}. ما هو الوقت المناسب لمكالمة قصيرة؟')
 ) v(title, locale, body) where not exists (select 1 from message_templates);
+-- Demandes d'avis Google : même message à tous les clients, sans contrepartie ni tri (règles de Google).
+insert into message_templates (title, locale, body)
+select * from (values
+ ('Demande d''avis Google','fr','Bonjour {nom}, merci de votre confiance. Comment se passent les premières semaines ? Si vous avez une minute, votre avis sincère aide d''autres familles à choisir : [LIEN AVIS GOOGLE]. Et si quelque chose ne va pas, répondez-moi ici, je m''en occupe.'),
+ ('طلب تقييم على جوجل','ar','السلام عليكم {nom}، شكرا على ثقتكم. كيف مرت الأسابيع الأولى؟ إذا توفرت لديكم دقيقة، فرأيكم الصادق يساعد أسرا أخرى على الاختيار: [LIEN AVIS GOOGLE]. وإن كان هناك ما لا يناسبكم، راسلوني هنا وسأهتم بالأمر.'),
+ ('Google review request','en','Hello {nom}, thank you for trusting us. How have the first weeks gone? If you have a minute, your honest review helps other families choose: [LIEN AVIS GOOGLE]. If anything is not right, reply here and I will look into it.')
+) v(title, locale, body) where not exists (select 1 from message_templates m where m.body like '%[LIEN AVIS GOOGLE]%');
 
 create table if not exists articles (
   id uuid primary key default gen_random_uuid(), slug text not null, locale text not null default 'fr', category text not null,
