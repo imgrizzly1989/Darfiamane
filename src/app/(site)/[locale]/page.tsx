@@ -7,14 +7,14 @@ import { UI } from "@/content/ui";
 import { testimonials } from "@/lib/public-data";
 import { faqLd, graph, meta, orgLd, same } from "@/lib/seo";
 import { SITE_URL } from "@/config";
-import { Cities, Faq, Ld, Method, Photo, SERVICE_IMG } from "@/components/site/parts";
+import { Cities, Faq, Frequent, Ld, Method, Photo, SERVICE_IMG } from "@/components/site/parts";
 import { waLink, waMessage } from "@/lib/wa";
 import cour from "@/images/cour.jpg"; import courM from "@/images/cour-mobile.jpg"; import seuil from "@/images/seuil.jpg"; import linge from "@/images/linge.jpg"; import salon from "@/images/salon.jpg";
 
 export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 const HEAD = {
-  fr: ["Agence de personnel de maison au Maroc | Darfiamane", "Nounou, femme de ménage, chauffeur, cuisinière ou jardinier à Casablanca, Rabat, Marrakech et Tanger. Une recherche personnalisée, une rencontre, votre décision."],
+  fr: ["Agence de personnel de maison au Maroc | Darfiamane", "Nounou, femme de ménage, chauffeur, cuisinière ou jardinier à Casablanca, Rabat, Marrakech et Tanger. Une recherche personnalisée, puis votre décision."],
   ar: ["وكالة عاملات منزليات ومربيات بالمغرب | دارفيامان", "مربية أطفال، عاملة منزلية، سائق خاص، طباخة أو بستاني في الدار البيضاء والرباط ومراكش وطنجة. بحث شخصي ولقاء ثم قراركم."],
   en: ["Household staff agency in Morocco | Darfiamane", "Nannies, housekeepers, chauffeurs, cooks and gardeners in Casablanca, Rabat, Marrakech and Tangier. A personal search, a meeting, your decision."],
 } as const;
@@ -66,6 +66,7 @@ export default async function Home({ params }: P) {
       <Photo src={linge} alt={t.privilege.alt} sizes="(min-width:64rem) 50vw, 100vw" className="min-h-[24rem]" drift /></div></section>
 
     <Cities l={l} />
+    <Frequent l={l} />
     <Method l={l} title={t.method.title} />
 
     <section className="wrap band"><h2 className="d1 max-w-[15ch]">{t.talents.title}</h2><div className="mt-12 grid gap-8 lg:grid-cols-12"><p className="lead lg:col-span-5 lg:col-start-6">{t.talents.text}</p><div className="lg:col-span-5 lg:col-start-6"><p className="border-s-2 border-brass ps-5 font-semibold">{t.talents.note}</p><Link href={`/${l}/carrieres`} className="link mt-8 inline-block py-1">{t.talents.cta}</Link></div></div></section>

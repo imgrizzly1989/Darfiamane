@@ -1,7 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CITIES, CITY_NAME, SERVICES, SERVICE_NAME, serviceSlug, type City, type Locale, type Service } from "@/lib/domain";
+import { CITIES, CITY_NAME, SEARCH_NAME, SERVICES, SERVICE_NAME, serviceSlug, type City, type Locale, type Service } from "@/lib/domain";
+import { cityService } from "@/content/cities";
 import { UI } from "@/content/ui";
 import { MAP_PATH, MAP_POINTS } from "@/content/map";
 import { INSTAGRAM, WHATSAPP, PHONE_DISPLAY, company, features } from "@/config";
@@ -62,6 +63,13 @@ export function Closing({ l, city, service }: { l: Locale; city?: City; service?
   const t = UI[l].closing;
   const q = new URLSearchParams({ ...(service ? { service } : {}), ...(city ? { ville: city } : {}) }).toString();
   return <section className="bg-linen"><div className="wrap band grid gap-8 lg:grid-cols-12"><h2 className="d2 lg:col-span-7">{t.title}</h2><div className="lg:col-span-4 lg:col-start-9"><p className="lead">{t.text}</p><div className="mt-8 flex flex-wrap gap-4"><Link className="btn" href={`/${l}/recherche${q ? `?${q}` : ""}`}>{t.cta}</Link><a className="btn btn-line" href={waLink(waMessage(l, city, service))} target="_blank" rel="noopener">{t.cta2}</a></div></div></div></section>;
+}
+
+const FREQ: [City, Service][] = [["casablanca", "menage"], ["casablanca", "nounou"], ["rabat", "menage"], ["rabat", "nounou"], ["marrakech", "menage"], ["marrakech", "nounou"], ["marrakech", "jardin"], ["marrakech", "cuisine"], ["tanger", "menage"], ["casablanca", "chauffeur"], ["casablanca", "jardin"], ["tanger", "nounou"]];
+const FREQ_T = { fr: "Les recherches les plus fréquentes", ar: "الأكثر بحثا", en: "Most requested" };
+/** Mène directement aux pages métier + ville : les visiteurs et Google y arrivent en un clic depuis l'accueil. */
+export function Frequent({ l }: { l: Locale }) {
+  return <section className="wrap pb-24"><h2 className="d3">{FREQ_T[l]}</h2><ul className="mt-6 grid justify-items-start gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{FREQ.filter(([c, s]) => cityService(l, c, s)).map(([c, s]) => <li key={c + s}><Link className="link" href={`/${l}/${c}/${serviceSlug(s, l)}`}>{SEARCH_NAME[s][l]} {UI[l].service.inCity} {CITY_NAME[c][l]}</Link></li>)}</ul></section>;
 }
 
 const READS = { fr: "À lire avant de choisir", ar: "للقراءة قبل الاختيار", en: "Worth reading first" };

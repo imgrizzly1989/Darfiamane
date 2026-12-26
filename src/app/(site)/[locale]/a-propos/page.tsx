@@ -7,7 +7,7 @@ export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 import { Closing, PageHead, Photo } from "@/components/site/parts";
 import seuil from "@/images/seuil.jpg";
-export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/a-propos"), t.about.h1, t.about.lead); }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/a-propos"), { fr: "Qui sommes-nous", ar: "من نحن", en: "About us" }[l], t.about.lead); }
 export default async function Page({ params }: P) {
   const { locale: l } = await params, t = UI[l], a = t.about;
   return <><PageHead title={a.h1} lead={a.lead} />
