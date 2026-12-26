@@ -32,7 +32,7 @@ export function WhatsAppDock({ l }: { l: Locale }) {
   const form = /\/(recherche|carrieres|consultation|partenaires)$/.test(path);
   const open = () => ref.current?.showModal();
   return <>
-    <button type="button" onClick={open} className="on-dark fixed end-7 bottom-7 z-30 hidden min-h-13 items-center gap-2.5 rounded-sm border border-ivory/30 bg-forest px-5 font-semibold text-ivory shadow-[0_8px_28px_rgb(32_36_32/.22)] transition-colors hover:bg-ink md:inline-flex"><WaIcon />{t.wa.open}</button>
+    {!form && <button type="button" onClick={open} className="on-dark fixed end-7 bottom-7 z-30 hidden min-h-13 items-center gap-2.5 rounded-sm border border-ivory/30 bg-forest px-5 font-semibold text-ivory shadow-[0_8px_28px_rgb(32_36_32/.22)] transition-colors hover:bg-ink md:inline-flex"><WaIcon />{t.wa.open}</button>}
     {!form && <div className="fixed inset-x-0 bottom-0 z-30 flex border-t border-sand bg-ivory pb-[env(safe-area-inset-bottom)] md:hidden">
       <Link href={`/${l}/recherche`} className="flex min-h-14 flex-1 items-center justify-center bg-forest font-semibold text-ivory">{t.nav.find}</Link>
       <button type="button" onClick={open} className="flex min-h-14 items-center gap-2 px-5 font-semibold text-forest"><WaIcon />{t.wa.open}</button>
