@@ -13,7 +13,7 @@ import { Footer } from "@/components/site/parts";
 import { WhatsAppDock } from "@/components/site/WhatsApp";
 
 export const revalidate = 600;
-export const dynamicParams = false;
+/* dynamicParams se règle page par page : un article publié depuis Operations doit s'ouvrir sans nouvelle mise en ligne. */
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL), title: { default: "Darfiamane", template: "%s | Darfiamane" }, icons: { icon: "/icon.svg", apple: "/apple-icon.png" }, ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}) };
 export const viewport: Viewport = { themeColor: "#f8f5ee" };

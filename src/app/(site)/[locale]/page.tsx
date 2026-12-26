@@ -11,11 +11,12 @@ import { Cities, Faq, Ld, Method, Photo, SERVICE_IMG } from "@/components/site/p
 import { waLink, waMessage } from "@/lib/wa";
 import cour from "@/images/cour.jpg"; import courM from "@/images/cour-mobile.jpg"; import seuil from "@/images/seuil.jpg"; import linge from "@/images/linge.jpg"; import salon from "@/images/salon.jpg";
 
+export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 const HEAD = {
-  fr: ["Darfiamane, agence de personnel de maison au Maroc", "Nounou, femme de ménage, chauffeur, cuisinière ou jardinier à Casablanca, Rabat, Marrakech et Tanger. Une recherche personnalisée, une rencontre, votre décision."],
-  ar: ["دارفيامان، طاقم منزلي موثوق بالمغرب", "مربية أطفال، عاملة منزلية، سائق خاص، طباخة أو بستاني في الدار البيضاء والرباط ومراكش وطنجة. بحث شخصي ولقاء ثم قراركم."],
-  en: ["Darfiamane, household staff agency in Morocco", "Nannies, housekeepers, chauffeurs, cooks and gardeners in Casablanca, Rabat, Marrakech and Tangier. A personal search, a meeting, your decision."],
+  fr: ["Agence de personnel de maison au Maroc | Darfiamane", "Nounou, femme de ménage, chauffeur, cuisinière ou jardinier à Casablanca, Rabat, Marrakech et Tanger. Une recherche personnalisée, une rencontre, votre décision."],
+  ar: ["وكالة عاملات منزليات ومربيات بالمغرب | دارفيامان", "مربية أطفال، عاملة منزلية، سائق خاص، طباخة أو بستاني في الدار البيضاء والرباط ومراكش وطنجة. بحث شخصي ولقاء ثم قراركم."],
+  en: ["Household staff agency in Morocco | Darfiamane", "Nannies, housekeepers, chauffeurs, cooks and gardeners in Casablanca, Rabat, Marrakech and Tangier. A personal search, a meeting, your decision."],
 } as const;
 export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params; return meta(l, same(""), HEAD[l][0], HEAD[l][1], { absolute: true }); }
 

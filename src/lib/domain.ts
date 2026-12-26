@@ -28,6 +28,11 @@ export const SERVICE_NAME: Record<Service, L10n> = {
   jardin: { fr: "Jardinier", ar: "بستاني", en: "Gardener" },
   gouvernante: { fr: "Gouvernante", ar: "مدبرة منزل", en: "House manager" },
 };
+/** Le mot que les familles tapent dans Google, pour les titres de pages. */
+export const SEARCH_NAME: Record<Service, L10n> = { ...SERVICE_NAME,
+  menage: { ...SERVICE_NAME.menage, fr: "Femme de ménage" },
+  cuisine: { ...SERVICE_NAME.cuisine, fr: "Cuisinière à domicile" },
+};
 const SLUG_FR: Record<Service, string> = { nounou: "nounou", menage: "femme-de-menage", chauffeur: "chauffeur-prive", cuisine: "cuisiniere", jardin: "jardinier", gouvernante: "gouvernante" };
 const SLUG_EN: Record<Service, string> = { nounou: "nanny", menage: "housekeeper", chauffeur: "private-chauffeur", cuisine: "private-cook", jardin: "gardener", gouvernante: "house-manager" };
 export const serviceSlug = (s: Service, l: Locale) => (l === "fr" ? SLUG_FR : SLUG_EN)[s];

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/lib/domain";
 import { UI } from "@/content/ui";
 import { meta, same } from "@/lib/seo";
+export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 import { PageHead, Photo } from "@/components/site/parts";
 import { CandidateForm } from "@/components/forms/CandidateForm";

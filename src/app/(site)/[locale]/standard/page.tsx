@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CRITERIA, SERVICES, SERVICE_NAME, TRADE_CRITERIA, type Locale } from "@/lib/domain";
 import { UI } from "@/content/ui";
 import { meta, same } from "@/lib/seo";
+export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 import { Closing, PageHead } from "@/components/site/parts";
 export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/standard"), "The Darfiamane Standard", t.standardPage.lead); }

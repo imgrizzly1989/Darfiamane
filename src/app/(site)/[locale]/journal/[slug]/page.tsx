@@ -10,7 +10,7 @@ import { Closing, Ld } from "@/components/site/parts";
 import { SITE_URL } from "@/config";
 type P = { params: Promise<{ locale: Locale; slug: string }> };
 export const dynamicParams = true;
-export const generateStaticParams = async ({ params }: { params: { locale: string } }) => LOCALES.includes(params.locale as Locale) ? (await articles(params.locale as Locale)).map((a) => ({ slug: a.slug })) : [];
+export const generateStaticParams = async () => (await Promise.all(LOCALES.map(async (locale) => (await articles(locale)).map((a) => ({ locale, slug: a.slug }))))).flat();
 const load = async (p: P["params"]) => { const { locale: l, slug } = await p, a = (await articles(l)).find((x) => x.slug === slug); if (!a) notFound(); return { l, a }; };
 export async function generateMetadata({ params }: P): Promise<Metadata> { const { l, a } = await load(params); return meta(l, { [l]: `/${l}/journal/${a.slug}` }, a.title, a.excerpt, { type: "article" }); }
 export default async function Page({ params }: P) {

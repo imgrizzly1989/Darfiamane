@@ -2,6 +2,7 @@
 /** SITE_URL, sinon le domaine de production connu de Vercel. */
 export const SITE_URL = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://darfinamane.com")).replace(/\/$/, "");
 export const WHATSAPP = "212693607482";
+export const INSTAGRAM = "https://www.instagram.com/dar.faman";
 export const PHONE_DISPLAY = "+212 693 607 482";
 
 export const features = {

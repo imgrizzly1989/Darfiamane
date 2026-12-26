@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/lib/domain";
 import { UI } from "@/content/ui";
 import { meta, same } from "@/lib/seo";
+export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 import { MatchForm } from "@/components/forms/MatchForm";
 export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/privilege/consultation"), t.consult.h1, t.privPage.consultText); }

@@ -6,6 +6,7 @@ import { UI } from "@/content/ui";
 import { articles } from "@/lib/public-data";
 import { meta } from "@/lib/seo";
 import { PageHead } from "@/components/site/parts";
+export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l].journal; return meta(l, { [l]: `/${l}/journal` }, t.title, t.lead); }
 export default async function Page({ params }: P) {

@@ -1,3 +1,4 @@
+import { CITY_SERVICE_EXTRA } from "./cities-extra";
 import type { City, L10n, Locale, Service } from "@/lib/domain";
 
 export type CityContent = { h1: string; lead: string; body: string[]; areas: string; metaDesc: string };
@@ -48,7 +49,7 @@ export const CITY_CONTENT: Record<City, L10n<CityContent>> = {
   },
 };
 
-type CS = { lead: string; points: { t: string; b: string }[] };
+export type CS = { lead: string; points: { t: string; b: string }[] };
 /** Une page service + ville n'existe que si un contenu propre a été rédigé dans cette langue. */
 const CITY_SERVICE: Partial<Record<Locale, Partial<Record<City, Partial<Record<Service, CS>>>>>> = {
   fr: {
@@ -166,4 +167,4 @@ const CITY_SERVICE: Partial<Record<Locale, Partial<Record<City, Partial<Record<S
       { t: "الكتمان", b: "وثائق وأحاديث وزوار. إذا كانت مهامكم تتطلب ذلك، يمكن إدراج التزام بالسرية في المهمة." }] } },
   },
 };
-export const cityService = (l: Locale, c: City, s: Service) => CITY_SERVICE[l]?.[c]?.[s];
+export const cityService = (l: Locale, c: City, s: Service) => CITY_SERVICE[l]?.[c]?.[s] ?? CITY_SERVICE_EXTRA[l]?.[c]?.[s];

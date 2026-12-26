@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { CITIES, CITY_NAME, SERVICES, SERVICE_NAME, serviceSlug, type City, type Locale, type Service } from "@/lib/domain";
 import { UI } from "@/content/ui";
 import { MAP_PATH, MAP_POINTS } from "@/content/map";
-import { WHATSAPP, PHONE_DISPLAY, company, features } from "@/config";
+import { INSTAGRAM, WHATSAPP, PHONE_DISPLAY, company, features } from "@/config";
+import { articles } from "@/lib/public-data";
 import { Mark } from "./Logo";
 import { waLink, waMessage } from "@/lib/wa";
 import nounou from "@/images/nounou.jpg"; import menage from "@/images/menage.jpg"; import chauffeur from "@/images/chauffeur.jpg";
@@ -63,16 +64,22 @@ export function Closing({ l, city, service }: { l: Locale; city?: City; service?
   return <section className="bg-linen"><div className="wrap band grid gap-8 lg:grid-cols-12"><h2 className="d2 lg:col-span-7">{t.title}</h2><div className="lg:col-span-4 lg:col-start-9"><p className="lead">{t.text}</p><div className="mt-8 flex flex-wrap gap-4"><Link className="btn" href={`/${l}/recherche${q ? `?${q}` : ""}`}>{t.cta}</Link><a className="btn btn-line" href={waLink(waMessage(l, city, service))} target="_blank" rel="noopener">{t.cta2}</a></div></div></div></section>;
 }
 
+const READS = { fr: "À lire avant de choisir", ar: "للقراءة قبل الاختيار", en: "Worth reading first" };
+export async function Reads({ l, service }: { l: Locale; service: Service }) {
+  const list = (await articles(l)).filter((a) => a.service === service);
+  return list.length ? <section className="wrap pb-20"><h2 className="d3">{READS[l]}</h2><ul className="mt-5 grid justify-items-start gap-2">{list.map((a) => <li key={a.slug}><Link className="link" href={`/${l}/journal/${a.slug}`}>{a.title}</Link></li>)}</ul></section> : null;
+}
+
 export function Footer({ l, journal }: { l: Locale; journal: boolean }) {
   const t = UI[l];
-  const col = (title: string, items: [string, string][]) => <div><h2 className="!font-sans !text-[1rem] !font-semibold !tracking-normal !text-sand">{title}</h2><ul className="mt-4 grid gap-1">{items.map(([n, h]) => <li key={h}><Link href={h} className="inline-block py-1 underline-offset-4 hover:underline">{n}</Link></li>)}</ul></div>;
+  const col = (title: string, items: [string, string][]) => <div><h2 className="!font-sans !text-[1rem] !font-semibold !tracking-normal !text-sand">{title}</h2><ul className="mt-4 grid gap-1">{items.map(([n, h]) => <li key={h}>{h.startsWith("http") ? <a href={h} target="_blank" rel="noopener" className="inline-block py-1 underline-offset-4 hover:underline">{n}</a> : <Link href={h} className="inline-block py-1 underline-offset-4 hover:underline">{n}</Link>}</li>)}</ul></div>;
   return <footer className="on-dark bg-forest pb-24 text-ivory md:pb-0"><div className="wrap pt-20 pb-10">
     <div className="grid gap-14 lg:grid-cols-12"><div className="lg:col-span-5"><Mark className="h-14" /><p className="mt-7 max-w-[14ch] font-serif text-[clamp(2rem,3vw,2.900rem)] leading-[1.1] rtl:leading-normal">{t.footer.sign}</p>{l !== "ar" && <p lang="ar" dir="rtl" className="mt-4 text-start text-xl text-sand ltr:text-left" style={{ fontFamily: "var(--f-arabic)", textAlign: "left" }}>دار في أمان</p>}</div>
       <nav aria-label={t.footer.explore} className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-7">
         {col(t.nav.services, SERVICES.map((s) => [SERVICE_NAME[s][l], `/${l}/services/${serviceSlug(s, l)}`]))}
         {col(t.nav.cities, CITIES.map((c) => [CITY_NAME[c][l], `/${l}/${c}`]))}
         {col(t.footer.explore, [[t.nav.brand, `/${l}/a-propos`], [t.nav.signature, `/${l}/signature`], [t.nav.privilege, `/${l}/privilege`], [t.nav.standard, `/${l}/standard`], ...(journal ? [[t.nav.journal, `/${l}/journal`] as [string, string]] : [])])}
-        {col(t.footer.help, [[t.nav.contact, `/${l}/contact`], [t.nav.careers, `/${l}/carrieres`], [t.nav.partners, `/${l}/partenaires`], ...(features.espaces ? [[t.nav.space, "/connexion"] as [string, string]] : [])])}
+        {col(t.footer.help, [[t.nav.contact, `/${l}/contact`], [t.nav.careers, `/${l}/carrieres`], [t.nav.partners, `/${l}/partenaires`], ...(features.espaces ? [[t.nav.space, "/connexion"] as [string, string]] : []), ["WhatsApp", waLink(waMessage(l))], ["Instagram", INSTAGRAM]])}
       </nav></div>
     <div className="mt-16 flex flex-wrap justify-between gap-x-10 gap-y-3 border-t border-ivory/20 pt-7 text-[.92rem] text-sand"><p>{company.legalName ?? "Darfiamane"} {new Date().getFullYear()}. <a href={`tel:+${WHATSAPP}`} dir="ltr" className="underline-offset-4 hover:underline">{PHONE_DISPLAY}</a></p><p>{t.footer.photos}</p><p className="flex gap-6"><Link href={`/${l}/mentions-legales`} className="underline-offset-4 hover:underline">{t.footer.legal}</Link><Link href={`/${l}/confidentialite`} className="underline-offset-4 hover:underline">{t.footer.privacy}</Link></p></div>
   </div></footer>;

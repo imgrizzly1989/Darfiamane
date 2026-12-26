@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/lib/domain";
 import { UI } from "@/content/ui";
 import { meta, same } from "@/lib/seo";
+export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 import { Closing, PageHead, Photo } from "@/components/site/parts";
 import seuil from "@/images/seuil.jpg";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL, WHATSAPP, company } from "@/config";
+import { INSTAGRAM, SITE_URL, WHATSAPP, company } from "@/config";
 import { LOCALES, type L10n, type Locale } from "./domain";
 export const abs = (p: string) => `${SITE_URL}${p}`;
 /** paths : seules les langues où la page existe vraiment reçoivent un hreflang. */
@@ -15,7 +15,7 @@ export function meta(l: Locale, paths: Partial<L10n>, title: string, description
   };
 }
 export const same = (p: string): L10n => ({ fr: `/fr${p}`, ar: `/ar${p}`, en: `/en${p}` });
-export const orgLd = () => ({ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Darfiamane", alternateName: "دار في أمان", url: SITE_URL, logo: abs("/icon.svg"),
+export const orgLd = () => ({ "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Darfiamane", alternateName: ["Dar Fi Amane", "Darfinamane", "دار في أمان"], sameAs: [INSTAGRAM], url: SITE_URL, logo: abs("/icon.svg"),
   ...(company.legalName ? { legalName: company.legalName } : {}), contactPoint: { "@type": "ContactPoint", telephone: `+${WHATSAPP}`, contactType: "customer service", availableLanguage: ["fr", "ar", "en"], areaServed: "MA" } });
 export const crumbsLd = (items: [string, string][]) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(path) })) });
 export const faqLd = (items: { q: string; a: string }[]) => ({ "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
