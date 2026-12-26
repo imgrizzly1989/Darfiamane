@@ -73,7 +73,7 @@ export async function Reads({ l, service }: { l: Locale; service: Service }) {
 export function Footer({ l, journal }: { l: Locale; journal: boolean }) {
   const t = UI[l];
   const col = (title: string, items: [string, string][]) => <div><h2 className="!font-sans !text-[1rem] !font-semibold !tracking-normal !text-sand">{title}</h2><ul className="mt-4 grid gap-1">{items.map(([n, h]) => <li key={h}>{h.startsWith("http") ? <a href={h} target="_blank" rel="noopener" className="inline-block py-1 underline-offset-4 hover:underline">{n}</a> : <Link href={h} className="inline-block py-1 underline-offset-4 hover:underline">{n}</Link>}</li>)}</ul></div>;
-  return <footer className="on-dark bg-forest pb-24 text-ivory md:pb-0"><div className="wrap pt-20 pb-10">
+  return <footer className="on-dark bg-forest pb-24 text-ivory md:pb-16"><div className="wrap pt-20 pb-10">
     <div className="grid gap-14 lg:grid-cols-12"><div className="lg:col-span-5"><Mark className="h-14" /><p className="mt-7 max-w-[14ch] font-serif text-[clamp(2rem,3vw,2.900rem)] leading-[1.1] rtl:leading-normal">{t.footer.sign}</p>{l !== "ar" && <p lang="ar" dir="rtl" className="mt-4 text-start text-xl text-sand ltr:text-left" style={{ fontFamily: "var(--f-arabic)", textAlign: "left" }}>دار في أمان</p>}</div>
       <nav aria-label={t.footer.explore} className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-7">
         {col(t.nav.services, SERVICES.map((s) => [SERVICE_NAME[s][l], `/${l}/services/${serviceSlug(s, l)}`]))}
