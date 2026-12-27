@@ -4,7 +4,7 @@ December 2026. "Before" is commit `89d49fb`, "after" is this branch. Both were b
 
 ## Decide first
 
-1. **Agency authorisation.** The site calls itself an "agence", as it did before and as the brief asked. [Law 19-12](https://adala.justice.gov.ma/api/uploads/2024/03/01/Conditions%20de%20travail%20et%20d'mploi%20des%20travailleuses%20et%20travail-1709304131036.pdf), article 4, reserves paid placement of household workers for authorised agencies. `company.authorisation` is empty in `src/config.ts`, so the legal notice shows no authorisation. Confirm your status, with a lawyer if in doubt, before promoting the site. If you are not authorised, the word must go.
+1. **Agency authorisation.** The site calls itself an "agence", as it did before and as the brief asked. [Law 19-12](https://adala.justice.gov.ma/api/uploads/2024/03/01/Conditions%20de%20travail%20et%20d'mploi%20des%20travailleuses%20et%20travail-1709304131036.pdf), article 4, reserves paid placement of household workers for authorised agencies. The owner confirmed on 27 December 2026 that Darfiamane is authorised, so the word stays. The document itself has not been seen. Still to do: enter the number and date in `company.authorisation` (`src/config.ts`). The legal notice then shows them in the three languages; until then it shows nothing.
 2. **Missing business information.** See the list further down. Publishing it is the strongest trust signal still available.
 3. **www.** `www.darfinamane.com` is not attached to the Vercel project.
 
@@ -57,7 +57,7 @@ The first seven are blank in `src/config.ts`; fill them in there. The site hides
 - [ ] Registered company name
 - [ ] Address, or confirmation that there is no public office
 - [ ] Trade register number (RC) and ICE
-- [ ] Placement agency authorisation: number and date
+- [ ] Placement agency authorisation: number and date (status confirmed by the owner)
 - [ ] CNDP declaration or authorisation, for clients' and candidates' personal data
 - [ ] Contact e-mail
 - [ ] Name of the person responsible for the publication, and the host
