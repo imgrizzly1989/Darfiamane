@@ -35,10 +35,16 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: common },
       { source: "/operations/:path*", headers: priv },
       { source: "/espace/:path*", headers: priv },
+      { source: "/connexion/:path*", headers: priv },
+      { source: "/acces/:path*", headers: priv },
+      { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
   async redirects() {
     return [
+      // Une seule adresse publique : utile dès que www est rattaché au projet Vercel.
+      { source: "/:path*", has: [{ type: "host", value: "www.darfinamane.com" }], destination: "https://darfinamane.com/:path*", permanent: true },
       { source: "/admin", destination: "/operations", permanent: false },
       { source: "/:l(fr|ar|en)/signature-privilege", destination: "/:l/privilege", permanent: true },
     ];

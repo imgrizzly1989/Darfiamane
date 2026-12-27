@@ -113,7 +113,7 @@ export const SERVICE_CONTENT: Record<Service, L10n<ServiceContent>> = {
     },
     en: {
       tagline: "The elegance of moving well.", h1: "A chauffeur who knows the road, and the value of quiet.",
-      metaTitle: "Private chauffeur in Morocco", metaDesc: "Personal, family or executive chauffeurs in Casablanca, Rabat, Marrakech and Tangier. Responsible driving, punctuality and discretion.",
+      metaTitle: "Private driver and chauffeur in Morocco", metaDesc: "Personal, family or executive chauffeurs in Casablanca, Rabat, Marrakech and Tangier. Responsible driving, punctuality and discretion.",
       intro: ["A good journey starts before the engine does: the car is clean, the route is checked and your driver knows whether you will want to talk or work.", "We look for careful, punctual drivers who are as comfortable with children as with business appointments."],
       seek: ["Smooth, responsible driving", "A valid licence", "Good knowledge of the city", "Punctuality and discretion", "Professional presentation"],
       missions: ["School and family journeys", "Business travel", "Airport and station transfers", "Travel between cities", "Routine vehicle upkeep"],
@@ -151,7 +151,7 @@ export const SERVICE_CONTENT: Record<Service, L10n<ServiceContent>> = {
     },
     en: {
       tagline: "The taste of every day.", h1: "Your family’s kitchen, in good hands.",
-      metaTitle: "Private cook in Morocco", metaDesc: "Private cooks for family meals, Moroccan and international cuisine and receptions in Casablanca, Rabat, Marrakech and Tangier.",
+      metaTitle: "Private cook and chef in Morocco", metaDesc: "Private cooks for family meals, Moroccan and international cuisine and receptions in Casablanca, Rabat, Marrakech and Tangier.",
       intro: ["There are weekday dinners, Friday couscous, the child who wants nothing and the guests announced at six.", "We look for someone who can cook for you, not simply someone who can cook."],
       seek: ["A real command of the basics", "Faultless hygiene", "Attention to tastes and allergies", "Good organisation", "Experience that can be checked, in homes or professional kitchens"],
       missions: ["Daily family meals", "Moroccan and international cooking", "Weekly menus and provisions", "Diets and food preferences", "Celebrations and family receptions"],

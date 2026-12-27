@@ -36,10 +36,17 @@ export const SEARCH_NAME: Record<Service, L10n> = { ...SERVICE_NAME,
 /** Titre de l'onglet et du résultat Google : ajoute le second mot le plus recherché du métier. */
 export const TITLE_NAME: Record<Service, L10n> = { ...SEARCH_NAME,
   nounou: { fr: "Nounou et baby-sitter", ar: "مربية وجليسة أطفال", en: "Nanny and babysitter" },
+  chauffeur: { ...SEARCH_NAME.chauffeur, en: "Private driver and chauffeur" },
+  cuisine: { ...SEARCH_NAME.cuisine, en: "Private cook and chef" },
 };
 const SLUG_FR: Record<Service, string> = { nounou: "nounou", menage: "femme-de-menage", chauffeur: "chauffeur-prive", cuisine: "cuisiniere", jardin: "jardinier", gouvernante: "gouvernante" };
 const SLUG_EN: Record<Service, string> = { nounou: "nanny", menage: "housekeeper", chauffeur: "private-chauffeur", cuisine: "private-cook", jardin: "gardener", gouvernante: "house-manager" };
 export const serviceSlug = (s: Service, l: Locale) => (l === "fr" ? SLUG_FR : SLUG_EN)[s];
+/** Même page dans une autre langue ; seul le nom du métier change dans l'adresse. */
+export function translate(rest: string, from: Locale, to: Locale) {
+  const a = from === "fr" ? SLUG_FR : SLUG_EN, b = to === "fr" ? SLUG_FR : SLUG_EN, find = (p: string) => (Object.keys(a) as Service[]).find((s) => a[s] === p);
+  return `/${to}${rest.split("/").map((p) => { const s = find(p); return s ? b[s] : p; }).join("/")}`;
+}
 export const serviceFromSlug = (slug: string, l: Locale) => SERVICES.find((s) => serviceSlug(s, l) === slug);
 
 export const STAGES = ["nouvelle", "a_contacter", "qualifiee", "recherche", "preselection", "presentes", "entretien", "decision", "placement", "suivi", "cloture"] as const;

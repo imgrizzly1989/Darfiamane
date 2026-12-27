@@ -1,41 +1,43 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AVAILABILITY, CITIES, CITY_NAME, SERVICES, SERVICE_NAME, serviceSlug, type Locale } from "@/lib/domain";
 import { SERVICE_CONTENT } from "@/content/services";
 import { UI } from "@/content/ui";
 import { testimonials } from "@/lib/public-data";
-import { faqLd, graph, meta, orgLd, same } from "@/lib/seo";
-import { SITE_URL } from "@/config";
+import { faqLd, meta, pageGraph, same } from "@/lib/seo";
+import { HOME_META } from "@/content/meta";
 import { Cities, Faq, Frequent, Ld, Method, Photo, SERVICE_IMG } from "@/components/site/parts";
 import { waLink, waMessage } from "@/lib/wa";
 import cour from "@/images/cour.jpg"; import courM from "@/images/cour-mobile.jpg"; import seuil from "@/images/seuil.jpg"; import linge from "@/images/linge.jpg"; import salon from "@/images/salon.jpg";
 
 export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
-const HEAD = {
-  fr: ["Agence de personnel de maison au Maroc | Darfiamane", "Nounou, femme de ménage, chauffeur, cuisinière ou jardinier à Casablanca, Rabat, Marrakech et Tanger. Une recherche personnalisée, puis votre décision."],
-  ar: ["وكالة عاملات منزليات ومربيات بالمغرب | دارفيامان", "مربية أطفال، عاملة منزلية، سائق خاص، طباخة أو بستاني في الدار البيضاء والرباط ومراكش وطنجة. بحث شخصي ولقاء ثم قراركم."],
-  en: ["Household staff agency in Morocco | Darfiamane", "Nannies, housekeepers, chauffeurs, cooks and gardeners in Casablanca, Rabat, Marrakech and Tangier. A personal search, a meeting, your decision."],
-} as const;
-export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params; return meta(l, same(""), HEAD[l][0], HEAD[l][1], { absolute: true }); }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, h = HOME_META[l]; return meta(l, same(""), h.title, h.desc, { absolute: true, alt: UI[l].hero.alt }); }
+
+/** Les deux cadrages existent dans la page, mais chaque écran n'en télécharge qu'un : l'autre reçoit une image vide. Chargement immédiat, car c'est l'image principale. */
+const NONE = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+function Hero({ alt, desktop }: { alt: string; desktop?: boolean }) {
+  const { props } = getImageProps(desktop ? { src: cour, alt, sizes: "100vw", quality: 80 } : { src: courM, alt, sizes: "(min-width:48rem) 34rem, 100vw", quality: 72 });
+  return <picture><source media={desktop ? "(max-width:63.99rem)" : "(min-width:64rem)"} srcSet={NONE} /><img {...props} alt={alt} loading="eager" fetchPriority="high" className={`absolute inset-0 size-full object-cover ${desktop ? "object-[86%_50%] xl:object-[78%_50%]" : ""}`} /></picture>;
+}
 
 export default async function Home({ params }: P) {
   const { locale: l } = await params;
   const t = UI[l], said = await testimonials(), faq = t.faq.items.map(([q, a]) => ({ q, a }));
   return <>
-    <Ld json={graph(orgLd(), { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Darfiamane", inLanguage: ["fr", "ar", "en"], publisher: { "@id": `${SITE_URL}/#organization` } }, faqLd(faq))} />
+    <Ld json={pageGraph(l, `/${l}`, { name: HOME_META[l].h1, description: HOME_META[l].desc }, faqLd(`/${l}`, faq))} />
 
-    <section className="relative lg:min-h-[min(100svh,64rem)]">
-      <div className="threshold absolute inset-0 hidden lg:block rtl:-scale-x-100"><Image src={cour} alt={t.hero.alt} fill preload sizes="100vw" quality={80} className="object-cover object-[86%_50%] xl:object-[78%_50%]" /></div>
+    <section data-pos="accroche" className="relative lg:min-h-[min(100svh,64rem)]">
+      <div className="threshold absolute inset-0 hidden lg:block rtl:-scale-x-100"><Hero alt={t.hero.alt} desktop /></div>
       <div className="wrap relative flex flex-col justify-end pt-32 pb-10 lg:min-h-[min(100svh,64rem)] lg:pt-36 lg:pb-20">
-        <p className="text-[.85rem] font-semibold tracking-[.08em] text-forest rtl:tracking-normal">{t.hero.eyebrow}</p>
-        <h1 className="d1 mt-5 lg:max-w-[10.500em] lg:max-xl:max-w-[48%] lg:max-xl:text-[clamp(2.500rem,5.200vw,4rem)]">{t.hero.title.map((x) => <span key={x} className="block">{x}</span>)}</h1>
+        <h1 className="!font-sans text-[.95rem] !leading-snug !font-semibold !tracking-[.02em] rtl:!tracking-normal">{HOME_META[l].h1}</h1>
+        <p className="d1 display mt-5 lg:max-w-[10.5em] lg:max-xl:max-w-[48%] lg:max-xl:text-[clamp(2.5rem,5.2vw,4rem)]">{t.hero.title.map((x, i) => <span key={x} className="block">{x}{i < t.hero.title.length - 1 && " "}</span>)}</p>
         <p className="lead mt-7 max-w-[33rem] text-ink lg:max-xl:max-w-[42%]">{t.hero.text}</p>
         <div className="mt-9 flex flex-wrap gap-4"><Link href={`/${l}/recherche`} className="btn">{t.nav.find}</Link><Link href={`/${l}/a-propos`} className="btn btn-line">{t.hero.cta2}</Link></div>
-        <p className="mt-10 font-semibold text-forest">{(["casablanca", "rabat", "marrakech", "tanger"] as const).map((c) => CITY_NAME[c][l]).join(" — ")}</p>
+        <p className="mt-10 font-semibold text-forest">{CITIES.map((c, i) => <span key={c}>{i > 0 && " — "}<Link href={`/${l}/${c}`} className="decoration-brass underline-offset-4 hover:underline">{CITY_NAME[c][l]}</Link></span>)}</p>
       </div>
-      <div className="arch relative mx-5 aspect-[4/5] md:mx-auto md:max-w-[34rem] lg:hidden"><Image src={courM} alt={t.hero.alt} fill sizes="(min-width:48rem) 34rem, 100vw" quality={72} className="object-cover" /></div>
+      <div className="arch relative mx-5 aspect-[4/5] md:mx-auto md:max-w-[34rem] lg:hidden"><Hero alt={t.hero.alt} /></div>
     </section>
 
     <section className="on-dark bg-forest text-ivory"><form action={`/${l}/recherche`} className="wrap py-12 md:py-14">
@@ -75,7 +77,7 @@ export default async function Home({ params }: P) {
 
     <div className="border-t border-sand"><Faq title={t.faq.title} items={faq} /></div>
 
-    <section className="relative"><div className="wrap relative z-10 py-16 md:absolute md:inset-x-0 md:top-0 md:pt-24"><div className="max-w-[29rem]"><h2 className="d2">{t.closing.title}</h2><p className="lead mt-6">{t.closing.text}</p><div className="mt-9 flex flex-wrap gap-4"><Link href={`/${l}/recherche`} className="btn">{t.closing.cta}</Link><a href={waLink(waMessage(l))} target="_blank" rel="noopener" className="btn btn-line">{t.closing.cta2}</a></div></div></div>
+    <section data-pos="conclusion" className="relative"><div className="wrap relative z-10 py-16 md:absolute md:inset-x-0 md:top-0 md:pt-24"><div className="max-w-[29rem]"><h2 className="d2">{t.closing.title}</h2><p className="lead mt-6">{t.closing.text}</p><div className="mt-9 flex flex-wrap gap-4"><Link href={`/${l}/recherche`} className="btn">{t.closing.cta}</Link><a href={waLink(waMessage(l))} target="_blank" rel="noopener" className="btn btn-line">{t.closing.cta2}</a></div></div></div>
       <Photo src={salon} alt={t.closing.alt} sizes="100vw" className="aspect-[4/3] md:aspect-auto md:h-[min(58vw,62rem)] md:min-h-[44rem] rtl:md:-scale-x-100" /></section>
   </>;
 }

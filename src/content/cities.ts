@@ -1,5 +1,10 @@
+import { nb } from "@/lib/typo";
 import { CITY_SERVICE_EXTRA } from "./cities-extra";
 import type { City, L10n, Locale, Service } from "@/lib/domain";
+import { cityFaq } from "./city-faq";
+import { DETAILS as ar } from "./city-details/ar";
+import { DETAILS as en } from "./city-details/en";
+import { DETAILS as fr } from "./city-details/fr";
 
 export type CityContent = { h1: string; lead: string; body: string[]; areas: string; metaDesc: string };
 export const CITY_CONTENT: Record<City, L10n<CityContent>> = {
@@ -167,4 +172,15 @@ const CITY_SERVICE: Partial<Record<Locale, Partial<Record<City, Partial<Record<S
       { t: "الكتمان", b: "وثائق وأحاديث وزوار. إذا كانت مهامكم تتطلب ذلك، يمكن إدراج التزام بالسرية في المهمة." }] } },
   },
 };
-export const cityService = (l: Locale, c: City, s: Service) => CITY_SERVICE[l]?.[c]?.[s] ?? CITY_SERVICE_EXTRA[l]?.[c]?.[s];
+/** Le reste de la page : description Google, introduction, organisation, trajets, budget, questions. */
+export type QA = { q: string; a: string };
+export type CityDetail = Partial<CS> & { desc: string; intro: string[]; time: string; area: string; money: string; faq?: QA[] };
+export type CityDetails = Record<City, Partial<Record<Service, CityDetail>>>;
+export type CityServicePage = CS & CityDetail & { faq: QA[] };
+const DETAILS: Record<Locale, CityDetails> = { fr, ar, en };
+/** Rien n'est renvoyé tant que l'accroche, les points et le détail n'existent pas tous dans cette langue. */
+export function cityService(l: Locale, c: City, s: Service): CityServicePage | undefined {
+  const d = DETAILS[l][c][s], base = CITY_SERVICE[l]?.[c]?.[s] ?? CITY_SERVICE_EXTRA[l]?.[c]?.[s];
+  const lead = base?.lead ?? d?.lead, points = base?.points ?? d?.points;
+  return d && lead && points ? nb(l, { ...d, lead, points, faq: [...(l === "fr" ? cityFaq(c, s) : []), ...(d.faq ?? [])] }) : undefined;
+}

@@ -23,10 +23,22 @@ Sans base, le site public fonctionne et les formulaires proposent l'envoi par Wh
 | Domaine, téléphone, raison sociale, autorisation, CNDP | `src/config.ts` |
 | Activer les gouvernantes | `src/config.ts`, `features.gouvernantes` |
 | Textes du site | `src/content/ui.ts`, `services.ts`, `cities.ts` |
+| Titres et descriptions Google | `src/content/meta.ts` |
+| Pages ville et métier | `src/content/city-details/` |
+| Articles du Journal et leurs sources | `src/content/journal*.ts`, `sources.ts` |
+| Mesure d'audience (facultative) | `NEXT_PUBLIC_ANALYTICS_SRC`, `src/lib/track.ts` |
 | Questions du Personal Match | `src/content/questions.ts` |
 | Rôles et droits | `src/lib/permissions.ts` |
 | Rapprochement demandes et candidats | `src/lib/matching.ts` |
 | Couleurs, typographie, composants | `src/app/globals.css` |
+
+## Avant de publier
+
+```bash
+npm run typecheck && npm test && npm run build && npm run seo:audit
+```
+
+Le référencement est documenté dans `docs/seo/` : état des lieux, mots-clés, langues, technique, plan local et feuille de route.
 
 ## WhatsApp Business Platform
 

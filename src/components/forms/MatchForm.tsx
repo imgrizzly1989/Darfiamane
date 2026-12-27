@@ -3,21 +3,25 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AVAILABILITY, CITIES, CITY_NAME, LANGUAGES, SERVICES, SERVICE_NAME, isCity, isService, type City, type Locale, type Service } from "@/lib/domain";
 import { QUESTIONS } from "@/content/questions";
-import { UI } from "@/content/ui";
+import type { UI } from "@/content/ui";
+import { track } from "@/lib/track";
 import { submitRequest, type RequestInput } from "@/lib/public-actions";
 import { waLink, waMessage } from "@/lib/wa";
 import { Check, Field, Picks, Trap, toErr } from "./fields";
 
+export type MatchText = Pick<UI, "form" | "match" | "consult" | "quick">;
 const EMPTY = { service: "" as Service | "", city: "" as City | "", tier: "signature", headcount: "1", start_date: "", schedule: "", availability: "", languages: [] as string[], experience_min: "0", budget: "", message: "", name: "", phone: "", whatsapp: "", email: "", contact_pref: "whatsapp", consent: false, website: "" };
 type V = typeof EMPTY;
 
-export function MatchForm({ l, service, city, consult }: { l: Locale; service?: Service; city?: City; consult?: boolean }) {
-  const t = UI[l], f = t.form, m = t.match, c = t.consult;
+export function MatchForm({ l, t, service, city, consult }: { l: Locale; t: MatchText; service?: Service; city?: City; consult?: boolean }) {
+  const f = t.form, m = t.match, c = t.consult;
   const [v, setV] = useState<V>({ ...EMPTY, service: service ?? "", city: city ?? "", tier: consult ? "privilege" : "signature" });
   const [d, setD] = useState<Record<string, unknown>>(consult ? { roles: [] } : {});
   const [step, setStep] = useState(0), [err, setErr] = useState<Record<string, string>>({}), [busy, setBusy] = useState(false), [fail, setFail] = useState<"" | "limit" | "server">("");
   const [done, setDone] = useState<{ ref?: string; access?: string | null } | null>(null);
-  const top = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLDivElement>(null), lock = useRef(false), started = useRef(false);
+  const form = consult ? "privilege" : "client";
+  const begin = () => { if (!started.current) { started.current = true; track("customer_form_start", { form, service: v.service, city: v.city, position: "formulaire" }); } };
   const set = <K extends keyof V>(k: K) => (x: V[K]) => { setV((p) => ({ ...p, [k]: x })); setErr((p) => ({ ...p, [k]: "" })); };
   const ev = (k: keyof V) => (e: { target: { value: string } }) => set(k)(e.target.value as never);
 
@@ -37,29 +41,31 @@ export function MatchForm({ l, service, city, consult }: { l: Locale; service?: 
   const summary = useMemo(() => [v.start_date && `${t.quick.date}: ${v.start_date}`, v.availability && `${t.quick.availability}: ${AVAILABILITY[v.availability][l]}`, v.schedule && `${m.schedule}: ${v.schedule}`, v.name && `${f.name}: ${v.name}`].filter(Boolean).join("\n"), [v]); // eslint-disable-line
   const svc = (consult ? (d.roles as Service[])[0] : v.service) as Service | "";
   const send = async () => {
-    setBusy(true); setFail("");
+    if (lock.current) return; // un double-clic ne crée jamais deux demandes
+    lock.current = true; setBusy(true); setFail("");
+    const d0 = { form, service: svc, city: v.city, position: "formulaire" }; track("customer_form_submit", d0);
     try {
       const r = await submitRequest({ ...v, service: svc, locale: l, consent: true, details: d } as RequestInput);
-      if (r.ok) { setDone(r); requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start" })); }
-      else if (r.error === "fields") { setErr(Object.fromEntries(Object.entries(r.fields ?? {}).map(([k, x]) => [k, x === "phone" ? f.badPhone : x === "email" ? f.badEmail : f.required]))); toErr(); }
-      else setFail(r.error);
-    } catch { setFail("server"); }
-    setBusy(false);
+      if (r.ok) { track("customer_form_success", d0); setDone(r); requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start" })); }
+      else if (r.error === "fields") { track("customer_form_error", { ...d0, reason: "champs" }); setErr(Object.fromEntries(Object.entries(r.fields ?? {}).map(([k, x]) => [k, x === "phone" ? f.badPhone : x === "email" ? f.badEmail : f.required]))); toErr(); }
+      else { track("customer_form_error", { ...d0, reason: r.error === "limit" ? "limite" : "serveur" }); setFail(r.error); }
+    } catch { track("customer_form_error", { ...d0, reason: "serveur" }); setFail("server"); }
+    lock.current = false; setBusy(false);
   };
-  if (done) return <div ref={top} role="status" className="scroll-mt-28 max-w-[40rem]"><h2 className="d2">{m.doneTitle}</h2><p className="lead mt-5">{m.doneText}</p>{done.ref && <p className="mt-8 border-s-2 border-brass ps-5"><span className="block text-mute">{m.ref}</span><strong dir="ltr" className="text-2xl font-semibold tracking-wide">{done.ref}</strong></p>}
+  if (done) return <div ref={top} role="status" data-pos="confirmation" className="scroll-mt-28 max-w-[40rem]"><h2 className="d2">{m.doneTitle}</h2><p className="lead mt-5">{m.doneText}</p>{done.ref && <p className="mt-8 border-s-2 border-brass ps-5"><span className="block text-mute">{m.ref}</span><strong dir="ltr" className="text-2xl font-semibold tracking-wide">{done.ref}</strong></p>}
     <div className="mt-10 flex flex-wrap gap-4"><a className="btn" target="_blank" rel="noopener" href={waLink(waMessage(l, v.city, svc, done.ref ? `${m.ref}: ${done.ref}` : undefined))}>{m.doneWa}</a><Link className="btn btn-line" href={done.access ? `/acces/${done.access}` : "/connexion"} prefetch={false}>{m.track}</Link></div>{done.access && <p className="hint mt-4">{m.trackText}</p>}</div>;
 
   const opt = f.optional;
-  return <form noValidate onSubmit={(e) => { e.preventDefault(); if (!check()) return; if (last) send(); else go(step + 1); }}>
+  return <form noValidate data-pos="formulaire" onFocus={begin} onSubmit={(e) => { e.preventDefault(); if (!check()) return; if (last) send(); else go(step + 1); }}>
     <div ref={top} className="scroll-mt-28"><p className="text-mute">{f.step} {step + 1} {f.of} {steps.length}</p><div className="mt-2.5 flex gap-1.5" aria-hidden="true">{steps.map((_, i) => <span key={i} className={`h-[3px] flex-1 transition-colors duration-500 ${i <= step ? "bg-forest" : "bg-sand"}`} />)}</div>
       <h2 tabIndex={-1} className="d3 mt-7 !outline-none">{steps[step]}</h2></div>
     <Trap value={v.website} onChange={set("website")} />
     <div className="mt-7 grid gap-8">
       {step === 0 && <>
         {consult ? <Picks multi legend={c.roles} options={SERVICES.map((s) => [s, SERVICE_NAME[s][l]])} value={d.roles as string[]} onChange={(x: string[]) => { setD((p) => ({ ...p, roles: x })); setErr({}); }} error={err.roles} />
-          : <Picks legend={t.quick.service} options={SERVICES.map((s) => [s, SERVICE_NAME[s][l]])} value={v.service} onChange={(x: Service) => { set("service")(x); setD({}); }} error={err.service} />}
-        <Picks legend={t.quick.city} options={CITIES.map((x) => [x, CITY_NAME[x][l]])} value={v.city} onChange={set("city") as never} error={err.city} />
-        {!consult && <fieldset><legend className="lbl">{m.tier}</legend><div className="grid gap-3 sm:grid-cols-2">{([["signature", m.sig, m.sigT], ["privilege", m.priv, m.privT]] as const).map(([k, n, x]) => <label key={k} className="pick !block !px-5 !py-4"><input type="radio" name="tier" checked={v.tier === k} onChange={() => set("tier")(k)} /><span className="block font-serif text-2xl font-semibold" dir="ltr" style={{ textAlign: "start" }}>{n}</span><span className="mt-1 block opacity-80">{x}</span></label>)}</div></fieldset>}
+          : <Picks legend={t.quick.service} options={SERVICES.map((s) => [s, SERVICE_NAME[s][l]])} value={v.service} onChange={(x: Service) => { set("service")(x); setD({}); track("service_selected", { form, service: x, position: "formulaire" }); }} error={err.service} />}
+        <Picks legend={t.quick.city} options={CITIES.map((x) => [x, CITY_NAME[x][l]])} value={v.city} onChange={((x: City) => { set("city")(x); track("city_selected", { form, city: x, position: "formulaire" }); }) as never} error={err.city} />
+        {!consult && <fieldset><legend className="lbl">{m.tier}</legend><div className="grid gap-3 sm:grid-cols-2">{([["signature", m.sig, m.sigT], ["privilege", m.priv, m.privT]] as const).map(([k, n, x]) => <label key={k} className="pick !block !px-5 !py-4"><input type="radio" name="tier" checked={v.tier === k} onChange={() => set("tier")(k)} /><span className="block font-serif text-2xl font-semibold"><bdi dir="ltr">{n}</bdi></span><span className="mt-1 block opacity-80">{x}</span></label>)}</div></fieldset>}
         <Field label={m.headcount}>{(p) => <input {...p} type="number" inputMode="numeric" min={1} max={50} className="field max-w-36" value={v.headcount} onChange={ev("headcount")} />}</Field>
       </>}
       {step === 1 && !consult && v.service && QUESTIONS[v.service].map((q) => q.type === "one" || q.type === "many"
