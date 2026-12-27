@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { CITIES, CITY_NAME, SEARCH_NAME, SERVICES, SERVICE_NAME, serviceSlug, type City, type Locale, type Service } from "@/lib/domain";
 import { cityService } from "@/content/cities";
 import { UI } from "@/content/ui";
+import { LOCAL } from "@/content/local";
 import { MAP_PATH, MAP_POINTS } from "@/content/map";
 import { INSTAGRAM, WHATSAPP, PHONE_DISPLAY, company, features } from "@/config";
 import { articles } from "@/lib/public-data";
@@ -20,12 +21,16 @@ export function Photo({ src, alt, className = "", sizes, priority, drift }: { sr
   return <div className={`relative overflow-hidden bg-sand ${className}`}><Image src={src} alt={alt} fill sizes={sizes} quality={72} preload={priority} placeholder="blur" className={`object-cover ${drift ? "drift" : ""}`} /></div>;
 }
 
-export function PageHead({ title, lead, children }: { title: string; lead?: string; children?: ReactNode }) {
-  return <header className="wrap pt-40 pb-16 md:pt-52 md:pb-24"><h1 className="d1 max-w-[17ch]">{title}</h1>{lead && <p className="lead measure mt-8">{lead}</p>}{children}</header>;
+/** Une expression de marque en anglais, au-dessus d'un titre dans la langue de la page. */
+export const Brandline = ({ children, className = "text-forest" }: { children: ReactNode; className?: string }) => <p lang="en" dir="ltr" className={`text-[.95rem] font-semibold tracking-[.02em] ${className}`} style={{ textAlign: "start" }}>{children}</p>;
+
+export function PageHead({ title, brand, lead, children }: { title: string; brand?: string; lead?: string; children?: ReactNode }) {
+  return <header data-pos="accroche" className="wrap pt-40 pb-16 md:pt-52 md:pb-24">{brand && <Brandline className="mb-5 text-forest">{brand}</Brandline>}<h1 className="d1 max-w-[17ch]">{title}</h1>{lead && <p className="lead measure mt-8">{lead}</p>}{children}</header>;
 }
 
-export function Crumbs({ items }: { items: [string, string | null][] }) {
-  return <nav aria-label="Fil d'Ariane" className="text-[.92rem]"><ol className="flex flex-wrap gap-x-2">{items.map(([n, h], i) => <li key={i} className="flex gap-2">{h ? <Link href={h} className="underline decoration-brass underline-offset-4 hover:decoration-2">{n}</Link> : <span aria-current="page" className="text-mute">{n}</span>}{i < items.length - 1 && <span aria-hidden="true" className="text-mute">/</span>}</li>)}</ol></nav>;
+export function Crumbs({ l, items: own }: { l: Locale; items: [string, string | null][] }) {
+  const items: [string, string | null][] = [[LOCAL[l].home, `/${l}`], ...own];
+  return <nav aria-label={LOCAL[l].crumbs} className="text-[.92rem]"><ol className="flex flex-wrap gap-x-2">{items.map(([n, h], i) => <li key={i} className="flex gap-2">{h ? <Link href={h} className="underline decoration-brass underline-offset-4 hover:decoration-2">{n}</Link> : <span aria-current="page" className="text-mute">{n}</span>}{i < items.length - 1 && <span aria-hidden="true" className="text-mute">/</span>}</li>)}</ol></nav>;
 }
 
 export function Faq({ title, items }: { title: string; items: { q: string; a: string }[] }) {
@@ -62,26 +67,26 @@ export function Cities({ l }: { l: Locale }) {
 export function Closing({ l, city, service }: { l: Locale; city?: City; service?: Service }) {
   const t = UI[l].closing;
   const q = new URLSearchParams({ ...(service ? { service } : {}), ...(city ? { ville: city } : {}) }).toString();
-  return <section className="bg-linen"><div className="wrap band grid gap-8 lg:grid-cols-12"><h2 className="d2 lg:col-span-7">{t.title}</h2><div className="lg:col-span-4 lg:col-start-9"><p className="lead">{t.text}</p><div className="mt-8 flex flex-wrap gap-4"><Link className="btn" href={`/${l}/recherche${q ? `?${q}` : ""}`}>{t.cta}</Link><a className="btn btn-line" href={waLink(waMessage(l, city, service))} target="_blank" rel="noopener">{t.cta2}</a></div></div></div></section>;
+  return <section data-pos="conclusion" className="bg-linen"><div className="wrap band grid gap-8 lg:grid-cols-12"><h2 className="d2 lg:col-span-7">{t.title}</h2><div className="lg:col-span-4 lg:col-start-9"><p className="lead">{t.text}</p><div className="mt-8 flex flex-wrap gap-4"><Link className="btn" href={`/${l}/recherche${q ? `?${q}` : ""}`}>{t.cta}</Link><a className="btn btn-line" href={waLink(waMessage(l, city, service))} target="_blank" rel="noopener">{t.cta2}</a></div></div></div></section>;
 }
 
 const FREQ: [City, Service][] = [["casablanca", "menage"], ["casablanca", "nounou"], ["rabat", "menage"], ["rabat", "nounou"], ["marrakech", "menage"], ["marrakech", "nounou"], ["marrakech", "jardin"], ["marrakech", "cuisine"], ["tanger", "menage"], ["casablanca", "chauffeur"], ["casablanca", "jardin"], ["tanger", "nounou"]];
-const FREQ_T = { fr: "Les recherches les plus fréquentes", ar: "الأكثر بحثا", en: "Most requested" };
+const FREQ_T = { fr: "Accès directs par ville", ar: "روابط مباشرة حسب المدينة", en: "Go straight to your city" };
 /** Mène directement aux pages métier + ville : les visiteurs et Google y arrivent en un clic depuis l'accueil. */
 export function Frequent({ l }: { l: Locale }) {
   return <section className="wrap pb-24"><h2 className="d3">{FREQ_T[l]}</h2><ul className="mt-6 grid justify-items-start gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{FREQ.filter(([c, s]) => cityService(l, c, s)).map(([c, s]) => <li key={c + s}><Link className="link" href={`/${l}/${c}/${serviceSlug(s, l)}`}>{SEARCH_NAME[s][l]} {UI[l].service.inCity} {CITY_NAME[c][l]}</Link></li>)}</ul></section>;
 }
 
-const READS = { fr: "À lire avant de choisir", ar: "للقراءة قبل الاختيار", en: "Worth reading first" };
-export async function Reads({ l, service }: { l: Locale; service: Service }) {
-  const list = (await articles(l)).filter((a) => a.service === service);
-  return list.length ? <section className="wrap pb-20"><h2 className="d3">{READS[l]}</h2><ul className="mt-5 grid justify-items-start gap-2">{list.map((a) => <li key={a.slug}><Link className="link" href={`/${l}/journal/${a.slug}`}>{a.title}</Link></li>)}</ul></section> : null;
+/** Articles liés : d'abord ceux de la même ville, jamais ceux d'une autre ville. */
+export async function Reads({ l, service, city, max = 5 }: { l: Locale; service?: Service; city?: City; max?: number }) {
+  const list = (await articles(l)).filter((a) => (!service || a.service === service) && (!city || !a.city || a.city === city)).sort((a, b) => Number(!!city && b.city === city) - Number(!!city && a.city === city)).slice(0, max);
+  return list.length ? <section className="wrap pb-20"><h2 className="d3">{LOCAL[l].reads}</h2><ul className="mt-5 grid justify-items-start gap-2">{list.map((a) => <li key={a.slug}><Link className="link" href={`/${l}/journal/${a.slug}`}>{a.title}</Link></li>)}</ul></section> : null;
 }
 
 export function Footer({ l, journal }: { l: Locale; journal: boolean }) {
   const t = UI[l];
   const col = (title: string, items: [string, string][]) => <div><h2 className="!font-sans !text-[1rem] !font-semibold !tracking-normal !text-sand">{title}</h2><ul className="mt-4 grid gap-1">{items.map(([n, h]) => <li key={h}>{h.startsWith("http") ? <a href={h} target="_blank" rel="noopener" className="inline-block py-1 underline-offset-4 hover:underline">{n}</a> : <Link href={h} className="inline-block py-1 underline-offset-4 hover:underline">{n}</Link>}</li>)}</ul></div>;
-  return <footer className="on-dark bg-forest pb-24 text-ivory md:pb-16"><div className="wrap pt-20 pb-10">
+  return <footer data-pos="pied" className="on-dark bg-forest pb-24 text-ivory md:pb-16"><div className="wrap pt-20 pb-10">
     <div className="grid gap-14 lg:grid-cols-12"><div className="lg:col-span-5"><Mark className="h-14" /><p className="mt-7 max-w-[14ch] font-serif text-[clamp(2rem,3vw,2.900rem)] leading-[1.1] rtl:leading-normal">{t.footer.sign}</p>{l !== "ar" && <p lang="ar" dir="rtl" className="mt-4 text-start text-xl text-sand ltr:text-left" style={{ fontFamily: "var(--f-arabic)", textAlign: "left" }}>دار في أمان</p>}</div>
       <nav aria-label={t.footer.explore} className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-7">
         {col(t.nav.services, SERVICES.map((s) => [SERVICE_NAME[s][l], `/${l}/services/${serviceSlug(s, l)}`]))}

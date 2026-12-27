@@ -1,4 +1,4 @@
-import type { L10n } from "@/lib/domain";
+import type { L10n, Locale } from "@/lib/domain";
 /** Décrit le fonctionnement réel de l'application. À faire relire par un juriste. */
 export const PRIVACY: L10n<{ lead: string; items: [string, string][] }> = {
   fr: { lead: "Ce que nous demandons, pourquoi, et comment vous gardez la main.", items: [
@@ -29,3 +29,11 @@ export const PRIVACY: L10n<{ lead: string; items: [string, string][] }> = {
     ["Security", "Documents are kept in a private space. Passwords are irreversibly hashed and access to sensitive files is recorded."],
     ["Your rights", "Under Moroccan Law 09-08 you can view, correct or delete your information and object to its use. Ask from your account or write to us on WhatsApp."]] },
 };
+
+/** Texte publié à la place de « Les cookies » quand la mesure d'audience est activée (NEXT_PUBLIC_ANALYTICS_SRC) : la page dit toujours ce que le site fait réellement. */
+const MEASURED: Record<string, string> = {
+  "Les cookies": "Ce site n’utilise aucun cookie publicitaire. Une mesure d’audience sans cookie compte les pages vues et les clics sur nos boutons, sans nom, numéro, message ni réponse de formulaire. Un cookie technique garde votre session ouverte lorsque vous vous connectez à votre espace.",
+  "ملفات الارتباط": "لا يستعمل هذا الموقع أي ملفات إشهارية. قياس للزيارات دون ملفات ارتباط يحصي الصفحات المفتوحة والنقر على الأزرار، دون اسم أو رقم أو رسالة أو جواب من الاستمارات. ملف تقني واحد يحفظ جلستكم عند الدخول إلى فضائكم.",
+  Cookies: "This site uses no advertising cookies. Cookie-free audience measurement counts page views and clicks on our buttons, with no name, number, message or form answer. One technical cookie keeps you signed in to your account.",
+};
+export const privacyItems = (l: Locale, measured: boolean) => PRIVACY[l].items.map(([a, b]) => [a, measured ? MEASURED[a] ?? b : b] as const);

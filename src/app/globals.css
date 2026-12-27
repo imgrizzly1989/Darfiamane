@@ -20,18 +20,24 @@
   --breakpoint-lg: 64rem;
 }
 
+/* Le nom du fichier porte sa version : il est servi avec un cache d'un an (next.config.ts). */
+@font-face { font-family: "Noto Sans Arabic"; src: url("/fonts/noto-sans-arabic-v1.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0, U+D, U+20, U+A0, U+600-6FF, U+750-77F, U+870-88E, U+890-891, U+898-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FBC2, U+FBD3-FD8F, U+FD92-FDC7, U+FDCF, U+FDF0-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10EFD-10EFF; }
+
 @layer base {
+  :root { --f-arabic: "Noto Sans Arabic"; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; font-weight: 420; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; color: var(--color-forest); text-wrap: balance; letter-spacing: -0.015em; }
   p { text-wrap: pretty; }
+  /* Une phrase affichée comme un titre sans en être un : le h1 reste le titre descriptif de la page. */
+  .display { font-family: var(--font-serif); font-weight: 500; color: var(--color-forest); text-wrap: balance; letter-spacing: -0.015em; }
   :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 3px; }
   .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-ivory); }
   ::selection { background: var(--color-forest); color: var(--color-ivory); }
   button, [role="button"], summary, select, label:has(input) { cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: .6; }
   [dir="rtl"] { --font-serif: var(--f-arabic), sans-serif; --font-sans: var(--f-arabic), var(--f-sans), sans-serif; }
-  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-weight: 420; letter-spacing: 0; line-height: 1.35; }
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] .display { font-weight: 420; letter-spacing: 0; line-height: 1.35; }
   [dir="rtl"] :is(h1, h2, h3, span)[dir="ltr"] { font-family: var(--f-serif), serif !important; font-weight: 500; line-height: 1.08; }
   [dir="rtl"] body { line-height: 1.85; }
 }

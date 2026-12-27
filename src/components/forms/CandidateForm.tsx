@@ -2,16 +2,19 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AVAILABILITY, CITIES, CITY_NAME, LANGUAGES, SERVICES, SERVICE_NAME, SKILLS, type Locale, type Service } from "@/lib/domain";
-import { UI } from "@/content/ui";
+import type { UI } from "@/content/ui";
+import { track } from "@/lib/track";
 import { submitCandidate } from "@/lib/public-actions";
 import { Check, Field, Picks, Trap, toErr } from "./fields";
 const EMPTY = { first_name: "", last_name: "", phone: "", email: "", city: "", trades: [] as string[], years: "", skills: [] as string[], languages: [] as string[], availability: [] as string[], start_date: "", qualifications: "", experience: "", ref_name: "", ref_phone: "", ref_ok: false, adult: false, consent: false, website: "" };
 type V = typeof EMPTY;
 const KEY = "dfm-candidature";
-export function CandidateForm({ l }: { l: Locale }) {
-  const t = UI[l], f = t.form, c = t.cand, opt = f.optional;
+export type CandidateText = Pick<UI, "form" | "cand"> & { track: string };
+export function CandidateForm({ l, t }: { l: Locale; t: CandidateText }) {
+  const f = t.form, c = t.cand, opt = f.optional;
   const [v, setV] = useState<V>(EMPTY), [err, setErr] = useState<Record<string, string>>({}), [busy, setBusy] = useState(false), [fail, setFail] = useState<"" | "limit" | "server">(""), [done, setDone] = useState<{ access?: string | null } | null>(null), [saved, setSaved] = useState(false);
-  const file = useRef<HTMLInputElement>(null), box = useRef<HTMLDivElement>(null), ready = useRef(false);
+  const file = useRef<HTMLInputElement>(null), box = useRef<HTMLDivElement>(null), ready = useRef(false), lock = useRef(false), started = useRef(false);
+  const begin = () => { if (!started.current) { started.current = true; track("candidate_form_start", { form: "candidat", position: "formulaire" }); } };
   useEffect(() => { try { const s = localStorage.getItem(KEY); if (s) setV({ ...EMPTY, ...JSON.parse(s), adult: false, consent: false }); } catch {} ready.current = true; }, []);
   useEffect(() => { if (!ready.current || done || JSON.stringify(v) === JSON.stringify(EMPTY)) return; const h = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(v)); setSaved(true); } catch {} }, 600); return () => clearTimeout(h); }, [v, done]);
   const set = <K extends keyof V>(k: K) => (x: V[K]) => { setV((p) => ({ ...p, [k]: x })); setErr((p) => ({ ...p, [k]: "" })); };
@@ -25,18 +28,20 @@ export function CandidateForm({ l }: { l: Locale }) {
     if (!v.adult) e.adult = c.ageNeeded; if (!v.consent) e.consent = f.consentNeeded;
     const cv = file.current?.files?.[0]; if (cv && cv.size > 3_145_728) e.cv = c.fileErr;
     setErr(e); if (Object.keys(e).length) return toErr();
-    setBusy(true); setFail("");
+    if (lock.current) return; // un double-clic ne crée jamais deux candidatures
+    lock.current = true; setBusy(true); setFail("");
+    const d0 = { form: "candidat", city: v.city, position: "formulaire" }; track("candidate_form_submit", d0);
     try {
       const fd = new FormData(); fd.set("data", JSON.stringify({ ...v, locale: l })); if (cv) fd.set("cv", cv);
       const r = await submitCandidate(fd);
-      if (r.ok) { try { localStorage.removeItem(KEY); } catch {} setDone(r); requestAnimationFrame(() => box.current?.scrollIntoView({ block: "start" })); }
-      else if (r.error === "fields") { setErr(Object.fromEntries(Object.entries(r.fields ?? {}).map(([k, x]) => [k, x === "phone" ? f.badPhone : x === "email" ? f.badEmail : x === "file" ? c.fileErr : f.required]))); toErr(); }
-      else setFail(r.error);
-    } catch { setFail("server"); }
-    setBusy(false);
+      if (r.ok) { track("candidate_form_success", d0); try { localStorage.removeItem(KEY); } catch {} setDone(r); requestAnimationFrame(() => box.current?.scrollIntoView({ block: "start" })); }
+      else if (r.error === "fields") { track("candidate_form_error", { ...d0, reason: "champs" }); setErr(Object.fromEntries(Object.entries(r.fields ?? {}).map(([k, x]) => [k, x === "phone" ? f.badPhone : x === "email" ? f.badEmail : x === "file" ? c.fileErr : f.required]))); toErr(); }
+      else { track("candidate_form_error", { ...d0, reason: r.error === "limit" ? "limite" : "serveur" }); setFail(r.error); }
+    } catch { track("candidate_form_error", { ...d0, reason: "serveur" }); setFail("server"); }
+    lock.current = false; setBusy(false);
   };
-  if (done) return <div ref={box} role="status" className="scroll-mt-28"><h2 className="d2">{c.doneTitle}</h2><p className="lead measure mt-5">{c.doneText}</p><Link prefetch={false} className="btn mt-8" href={done.access ? `/acces/${done.access}` : "/connexion"}>{t.match.track}</Link></div>;
-  return <form noValidate className="grid gap-8" onSubmit={(e) => { e.preventDefault(); submit(); }}>
+  if (done) return <div ref={box} role="status" className="scroll-mt-28"><h2 className="d2">{c.doneTitle}</h2><p className="lead measure mt-5">{c.doneText}</p><Link prefetch={false} className="btn mt-8" href={done.access ? `/acces/${done.access}` : "/connexion"}>{t.track}</Link></div>;
+  return <form noValidate className="grid gap-8" onFocus={begin} onSubmit={(e) => { e.preventDefault(); submit(); }}>
     <Trap value={v.website} onChange={set("website")} />
     <div className="grid gap-8 sm:grid-cols-2"><Field label={c.first} error={err.first_name}>{(p) => <input {...p} autoComplete="given-name" className="field" value={v.first_name} onChange={ev("first_name")} />}</Field><Field label={c.last} error={err.last_name}>{(p) => <input {...p} autoComplete="family-name" className="field" value={v.last_name} onChange={ev("last_name")} />}</Field>
       <Field label={f.phone} error={err.phone}>{(p) => <input {...p} type="tel" dir="ltr" autoComplete="tel" className="field rtl:text-right" value={v.phone} onChange={ev("phone")} />}</Field><Field label={f.email} optional={opt} error={err.email}>{(p) => <input {...p} type="email" dir="ltr" autoComplete="email" className="field rtl:text-right" value={v.email} onChange={ev("email")} />}</Field></div>
