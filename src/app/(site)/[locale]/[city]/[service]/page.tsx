@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CITIES, CITY_NAME, LOCALES, SEARCH_NAME, SERVICES, SERVICE_NAME, TITLE_NAME, isCity, serviceFromSlug, serviceSlug, type City, type Locale, type Service } from "@/lib/domain";
-import { CITY_CONTENT, cityService } from "@/content/cities";
+import { cityService } from "@/content/cities";
 import { SERVICE_CONTENT } from "@/content/services";
 import { LOCAL } from "@/content/local";
 import { UI } from "@/content/ui";
@@ -31,8 +31,8 @@ export default async function Page({ params }: P) {
       <div className="mt-10 flex flex-wrap gap-4"><a href="#demande" className="btn">{u.form}</a><a className="btn btn-line" href={waLink(waMessage(l, city, s))} target="_blank" rel="noopener">{x.wa}</a></div><p className="mt-5">{x.call} <a className="link whitespace-nowrap" href={`tel:+${WHATSAPP}`} dir="ltr">{PHONE_DISPLAY}</a></p></div>
       <Photo src={SERVICE_IMG[s]} alt={SERVICE_CONTENT[s][l].alt} priority sizes="(min-width:64rem) 33vw, 100vw" className="aspect-[4/5] lg:col-span-4 lg:col-start-9" /></header>
     <section className="wrap pb-20 lg:pb-28"><div className="lead measure grid gap-5 lg:max-w-[46rem]">{c.intro.map((p) => <p key={p}>{p}</p>)}</div></section>
-    <section className="bg-linen"><div className="wrap band"><h2 className="d2">{u.local}</h2><div className="mt-12 grid gap-12 lg:grid-cols-3">{c.points.map((p) => <div key={p.t}><h3 className="d3">{p.t}</h3><p className="mt-4">{p.b}</p></div>)}</div></div></section>
-    <section className="wrap band"><h2 className="d2">{x.org(city)}</h2><div className="rows mt-12">{([[x.time, c.time], [x.area, c.area], [x.money, c.money]] as const).map(([h, b]) => <div key={h} className="grid gap-x-10 gap-y-3 py-7 lg:grid-cols-[1fr_2fr]"><h3 className="d3">{h}</h3><p className="max-w-[46rem]">{b}</p></div>)}</div><p className="mt-8 max-w-[46rem]"><strong className="font-semibold">{t.cities.areas}{l === "fr" ? " : " : ": "}</strong>{CITY_CONTENT[city][l].areas}</p></section>
+    <section className="bg-linen"><div className="wrap band"><h2 className="d2">{x.local(city)}</h2><div className="mt-12 grid gap-12 lg:grid-cols-3">{c.points.map((p) => <div key={p.t}><h3 className="d3">{p.t}</h3><p className="mt-4">{p.b}</p></div>)}</div></div></section>
+    <section className="wrap band"><h2 className="d2">{x.org(city)}</h2><div className="rows mt-12">{([[x.time, c.time], [x.area, c.area], [x.money, c.money]] as const).map(([h, b]) => <div key={h} className="grid gap-x-10 gap-y-3 py-7 lg:grid-cols-[1fr_2fr]"><h3 className="d3">{h}</h3><p className="max-w-[46rem]">{b}</p></div>)}</div></section>
     <section className="bg-linen"><div className="wrap band"><h2 className="d2">{x.steps}</h2><ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">{t.method.steps.map(([h, b], i) => <li key={h}><h3 className="d3 !text-[1.45rem]"><span className="tabular-nums">{i + 1}.</span> {h}</h3><p className="mt-2.5 text-[1rem] leading-relaxed">{b}</p></li>)}</ol><p className="mt-12">{x.stepsText} <Link className="link" href={`/${l}/standard`}>{x.stepsLink}</Link></p></div></section>
     {c.faq.length > 0 && <Faq title={u.faq} items={c.faq} />}
     <section id="demande" className="wrap band scroll-mt-16 grid gap-12 lg:grid-cols-12"><div className="lg:col-span-4"><h2 className="d2">{u.form}</h2><p className="lead mt-5">{u.formText}</p></div><div className="lg:col-span-7 lg:col-start-6"><MatchForm l={l} t={matchText(l)} service={s} city={city} /></div></section>

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/lib/domain";
+import { translate, type Locale } from "@/lib/domain";
 import type { UI } from "@/content/ui";
 import { features } from "@/config";
 import { Logo } from "./Logo";
@@ -48,8 +48,3 @@ export function Header({ l, t, langs, journal }: { l: Locale; t: UI["nav"]; lang
 }
 
 const NAMES = { fr: "Français", ar: "العربية", en: "English" };
-const SLUGS: Record<string, string> = { nounou: "nanny", "femme-de-menage": "housekeeper", "chauffeur-prive": "private-chauffeur", cuisiniere: "private-cook", jardinier: "gardener", gouvernante: "house-manager" };
-function translate(rest: string, from: Locale, to: Locale) {
-  const parts = rest.split("/").map((p) => from === "fr" && to !== "fr" ? SLUGS[p] ?? p : from !== "fr" && to === "fr" ? Object.keys(SLUGS).find((k) => SLUGS[k] === p) ?? p : p);
-  return `/${to}${parts.join("/")}`;
-}

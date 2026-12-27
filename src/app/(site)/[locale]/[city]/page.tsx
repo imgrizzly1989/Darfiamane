@@ -4,7 +4,7 @@ import { CITIES, CITY_NAME, SEARCH_NAME, SERVICES, serviceSlug, type City, type 
 import { CITY_CONTENT, cityService } from "@/content/cities";
 import { SERVICE_CONTENT } from "@/content/services";
 import { CITY_META } from "@/content/meta";
-import { CITY_FAQ, LOCAL } from "@/content/local";
+import { LOCAL, cityQuestions } from "@/content/local";
 import { UI } from "@/content/ui";
 import { waText } from "@/content/texts";
 import { abs, faqLd, meta, pageGraph, same, serviceLd } from "@/lib/seo";
@@ -15,7 +15,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => CITIES.map((city) => ({ city }));
 export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l, city } = await params, m = CITY_META[city][l]; return meta(l, same(`/${city}`), m.title, m.desc); }
 export default async function Page({ params }: P) {
-  const { locale: l, city } = await params, c = CITY_CONTENT[city][l], m = CITY_META[city][l], t = UI[l], faq = CITY_FAQ[city][l], path = `/${l}/${city}`;
+  const { locale: l, city } = await params, c = CITY_CONTENT[city][l], m = CITY_META[city][l], t = UI[l], faq = cityQuestions(l, city), path = `/${l}/${city}`;
   return <>
     <Ld json={pageGraph(l, path, { type: "CollectionPage", name: m.title, description: m.desc, about: `${abs(path)}#service` }, serviceLd(path, { name: m.title, type: t.trades.title, description: m.desc, cities: [city] }), faqLd(path, faq))} />
     <header data-pos="accroche" className="wrap grid gap-12 pt-40 pb-20 md:pt-48 lg:grid-cols-12"><div className="lg:col-span-7"><h1 className="d1">{c.h1}</h1><p className="mt-8 max-w-[24ch] font-serif text-[clamp(1.500rem,2.200vw,2rem)] leading-snug text-forest">{c.lead}</p><div className="lead measure mt-8 grid gap-4">{c.body.map((p) => <p key={p}>{p}</p>)}</div></div>

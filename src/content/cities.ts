@@ -1,3 +1,4 @@
+import { nb } from "@/lib/typo";
 import { CITY_SERVICE_EXTRA } from "./cities-extra";
 import type { City, L10n, Locale, Service } from "@/lib/domain";
 import { cityFaq } from "./city-faq";
@@ -181,5 +182,5 @@ const DETAILS: Record<Locale, CityDetails> = { fr, ar, en };
 export function cityService(l: Locale, c: City, s: Service): CityServicePage | undefined {
   const d = DETAILS[l][c][s], base = CITY_SERVICE[l]?.[c]?.[s] ?? CITY_SERVICE_EXTRA[l]?.[c]?.[s];
   const lead = base?.lead ?? d?.lead, points = base?.points ?? d?.points;
-  return d && lead && points ? { ...d, lead, points, faq: [...(l === "fr" ? cityFaq(c, s) : []), ...(d.faq ?? [])] } : undefined;
+  return d && lead && points ? nb(l, { ...d, lead, points, faq: [...(l === "fr" ? cityFaq(c, s) : []), ...(d.faq ?? [])] }) : undefined;
 }

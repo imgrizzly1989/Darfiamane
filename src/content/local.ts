@@ -1,3 +1,4 @@
+import { nb } from "@/lib/typo";
 import { CITY_NAME, type City, type L10n, type Locale, type Service } from "@/lib/domain";
 type QA = { q: string; a: string };
 /** Libellés communs aux pages ville et métier + ville. */
@@ -14,7 +15,7 @@ export const FIND: Record<Service, L10n> = {
 };
 export const findIn = (l: Locale, s: Service, c: City) => `${FIND[s][l]} ${LOCAL[l].in(c)}`;
 
-export const CITY_FAQ: Record<City, L10n<QA[]>> = {
+const FAQ: Record<City, L10n<QA[]>> = {
   casablanca: {
     fr: [
       { q: "Dans quels quartiers de Casablanca cherchez-vous du personnel ?", a: "Dans toute la ville, d’Anfa et Aïn Diab à Maârif, Racine, Gauthier, Bourgogne, Oasis, Californie, au CIL et à Sidi Maârouf, ainsi qu’à Aïn Sebaâ. Bouskoura et Dar Bouazza sont des communes voisines : la recherche y tient compte du transport." },
@@ -73,7 +74,7 @@ export const CITY_FAQ: Record<City, L10n<QA[]>> = {
   },
 };
 /** Page Services : aider à choisir le bon métier avant de choisir une personne. */
-export const CHOOSE: L10n<{ title: string; items: QA[] }> = {
+const CHOICES: L10n<{ title: string; items: QA[] }> = {
   fr: { title: "Quel métier pour quel besoin ?", items: [
     { q: "Une seule personne peut-elle tout faire ?", a: "Rarement bien. Le ménage et la cuisine simple se combinent si les heures sont comptées. La garde d’un bébé et l’entretien complet d’une maison se gênent : pendant que l’une avance, l’autre attend." },
     { q: "Par quel métier commencer ?", a: "Par celui qui vous coûte le plus de temps ou d’inquiétude. Pour une famille, c’est souvent la garde ou le ménage. Pour une villa fermée une partie de l’année, c’est l’entretien et le jardin." },
@@ -91,7 +92,7 @@ export const CHOOSE: L10n<{ title: string; items: QA[] }> = {
     { q: "Do we have to choose between Signature and Privilege?", a: "Not yet. Signature covers everyday needs. Privilege is for residences with house protocols, several staff or stronger confidentiality requirements. An adviser can guide you." }] },
 };
 /** Page À propos : ce que nous faisons, et ce qui reste votre décision. Rien ici qui ne figure déjà dans nos engagements publiés. */
-export const ROLE: L10n<{ title: string; items: [string, string][] }> = {
+const ROLES: L10n<{ title: string; items: [string, string][] }> = {
   fr: { title: "Notre rôle, et le vôtre", items: [
     ["Ce que nous faisons", "Nous écoutons votre besoin, nous l’écrivons avec vous, nous étudions des parcours et nous contactons les références avec l’accord des personnes. Nous vous présentons ensuite celles qui correspondent."],
     ["Ce qui reste votre décision", "Vous rencontrez, vous posez vos questions, vous choisissez. Le prix et les conditions vous sont remis par écrit avant tout engagement."],
@@ -105,3 +106,4 @@ export const ROLE: L10n<{ title: string; items: [string, string][] }> = {
     ["What stays your decision", "You meet, ask your questions and choose. Price and terms are given to you in writing before any commitment."],
     ["Where we work", "In Casablanca, Rabat, Marrakech and Tangier, in French, Arabic and English."]] },
 };
+export const cityQuestions = (l: Locale, c: City) => nb(l, FAQ[c][l]), choose = (l: Locale) => nb(l, CHOICES[l]), role = (l: Locale) => nb(l, ROLES[l]);

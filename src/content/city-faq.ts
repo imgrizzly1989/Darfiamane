@@ -23,7 +23,6 @@ const FAQ: Partial<Record<City, Partial<Record<Service, QA[]>>>> = {
     ],
     chauffeur: [
       { q: "Est-ce un service de VTC ou un chauffeur à l’année ?", a: "Nous recherchons un chauffeur personnel ou familial, qui conduit votre véhicule selon vos horaires. Pour une seule course ou un transfert vers l’aéroport, un VTC ou un taxi sera plus simple." },
-      { q: "Quel est le salaire d’un chauffeur privé à Casablanca ?", a: "Il dépend de l’amplitude horaire, des déplacements hors de la ville et des langues demandées. Indiquez une semaine type et votre budget dans la demande : le conseiller vous dira s’ils sont cohérents." },
       { q: "Un chauffeur peut-il aussi faire les courses ?", a: "Oui, si c’est prévu dès le départ. Courses, contrôle technique, lavage de la voiture : listez ces tâches, car elles comptent dans son temps de travail." },
     ],
   },

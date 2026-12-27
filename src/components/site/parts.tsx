@@ -22,7 +22,7 @@ export function Photo({ src, alt, className = "", sizes, priority, drift }: { sr
 }
 
 /** Une expression de marque en anglais, au-dessus d'un titre dans la langue de la page. */
-export const Brandline = ({ children, className = "text-forest" }: { children: ReactNode; className?: string }) => <p lang="en" dir="ltr" className={`text-[.95rem] font-semibold tracking-[.02em] ${className}`} style={{ textAlign: "start" }}>{children}</p>;
+export const Brandline = ({ children, className = "text-forest" }: { children: ReactNode; className?: string }) => <p className={`text-[.95rem] font-semibold tracking-[.02em] ${className}`}><bdi lang="en" dir="ltr">{children}</bdi></p>;
 
 export function PageHead({ title, brand, lead, children }: { title: string; brand?: string; lead?: string; children?: ReactNode }) {
   return <header data-pos="accroche" className="wrap pt-40 pb-16 md:pt-52 md:pb-24">{brand && <Brandline className="mb-5 text-forest">{brand}</Brandline>}<h1 className="d1 max-w-[17ch]">{title}</h1>{lead && <p className="lead measure mt-8">{lead}</p>}{children}</header>;
