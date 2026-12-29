@@ -5,7 +5,7 @@ import { meta, same } from "@/lib/seo";
 export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 import { Closing, PageHead } from "@/components/site/parts";
-export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/standard"), "The Darfiamane Standard", t.standardPage.lead); }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/standard"), { fr: "Comment nous sélectionnons le personnel", ar: "كيف نختار العاملين في البيوت", en: "How we select household staff" }[l], t.standardPage.lead); }
 export default async function Page({ params }: P) {
   const { locale: l } = await params, s = UI[l].standardPage;
   return <><PageHead title={s.h1} lead={s.lead} />

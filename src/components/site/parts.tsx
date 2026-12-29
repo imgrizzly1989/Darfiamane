@@ -24,8 +24,9 @@ export function PageHead({ title, lead, children }: { title: string; lead?: stri
   return <header className="wrap pt-40 pb-16 md:pt-52 md:pb-24"><h1 className="d1 max-w-[17ch]">{title}</h1>{lead && <p className="lead measure mt-8">{lead}</p>}{children}</header>;
 }
 
-export function Crumbs({ items }: { items: [string, string | null][] }) {
-  return <nav aria-label="Fil d'Ariane" className="text-[.92rem]"><ol className="flex flex-wrap gap-x-2">{items.map(([n, h], i) => <li key={i} className="flex gap-2">{h ? <Link href={h} className="underline decoration-brass underline-offset-4 hover:decoration-2">{n}</Link> : <span aria-current="page" className="text-mute">{n}</span>}{i < items.length - 1 && <span aria-hidden="true" className="text-mute">/</span>}</li>)}</ol></nav>;
+const CRUMBS = { fr: "Fil d’Ariane", ar: "مسار التصفح", en: "Breadcrumb" };
+export function Crumbs({ l, items }: { l: Locale; items: [string, string | null][] }) {
+  return <nav aria-label={CRUMBS[l]} className="text-[.92rem]"><ol className="flex flex-wrap gap-x-2">{items.map(([n, h], i) => <li key={i} className="flex gap-2">{h ? <Link href={h} className="underline decoration-brass underline-offset-4 hover:decoration-2">{n}</Link> : <span aria-current="page" className="text-mute">{n}</span>}{i < items.length - 1 && <span aria-hidden="true" className="text-mute">/</span>}</li>)}</ol></nav>;
 }
 
 export function Faq({ title, items }: { title: string; items: { q: string; a: string }[] }) {

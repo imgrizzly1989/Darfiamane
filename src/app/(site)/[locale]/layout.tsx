@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import "../../globals.css";
-import { fontVars } from "../../fonts";
+import { ARABIC_FONT, fontVars } from "../../fonts";
 import { SITE_URL } from "@/config";
 import { UI } from "@/content/ui";
 import { CITIES, LOCALES, SERVICES, isLocale, serviceSlug } from "@/lib/domain";
@@ -24,6 +25,7 @@ const partial = Object.fromEntries(LOCALES.flatMap((l) => CITIES.flatMap((c) => 
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale: l } = await params;
   if (!isLocale(l)) notFound();
+  if (l === "ar") preload(ARABIC_FONT, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   const arts = await articles(l), journal = arts.length > 0;
   const langs = { ...partial, ...Object.fromEntries([`/${l}/journal`, ...arts.map((a) => `/${l}/journal/${a.slug}`)].map((p) => [p, [l]])) } as Record<string, string[]>;
   return <html lang={l} dir={l === "ar" ? "rtl" : "ltr"} className={fontVars}><body>

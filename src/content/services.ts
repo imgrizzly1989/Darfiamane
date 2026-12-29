@@ -50,7 +50,7 @@ export const SERVICE_CONTENT: Record<Service, L10n<ServiceContent>> = {
   menage: {
     fr: {
       tagline: "Le soin dans chaque détail.", h1: "Une maison entretenue comme vous le feriez vous-même.",
-      metaTitle: "Femme de ménage et personnel d’entretien au Maroc", metaDesc: "Personnel de ménage pour appartement, villa ou résidence secondaire à Casablanca, Rabat, Marrakech et Tanger. À temps plein, partiel ou logé.",
+      metaTitle: "Femme de ménage à domicile au Maroc", metaDesc: "Personnel de ménage pour appartement, villa ou résidence secondaire à Casablanca, Rabat, Marrakech et Tanger. À temps plein, partiel ou logé.",
       intro: ["Un bon entretien ne se remarque pas : le linge est à sa place, la lumière entre par des vitres nettes, et personne n’a déplacé vos papiers.", "Nous définissons avec vous les pièces, les matières et les habitudes à respecter avant de chercher la personne."],
       seek: ["De la méthode et le sens de la finition", "La connaissance des surfaces et des textiles", "Le respect de vos affaires et de votre intimité", "De l’autonomie et de la ponctualité", "Des références vérifiables"],
       missions: ["Entretien quotidien d’appartements et de villas", "Nettoyage approfondi", "Repassage et soin du linge", "Organisation des placards et des espaces", "Entretien des résidences secondaires"],

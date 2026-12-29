@@ -3,13 +3,13 @@ import { INSTAGRAM, SITE_URL, WHATSAPP, company } from "@/config";
 import { LOCALES, type L10n, type Locale } from "./domain";
 export const abs = (p: string) => `${SITE_URL}${p}`;
 /** paths : seules les langues où la page existe vraiment reçoivent un hreflang. */
-export function meta(l: Locale, paths: Partial<L10n>, title: string, description: string, opts: { noindex?: boolean; absolute?: boolean; type?: "article" } = {}): Metadata {
+export function meta(l: Locale, paths: Partial<L10n>, title: string, description: string, opts: { noindex?: boolean; absolute?: boolean; article?: { published: string; modified: string } } = {}): Metadata {
   const languages = Object.fromEntries(LOCALES.filter((x) => paths[x]).map((x) => [x === "fr" ? "fr-MA" : x === "ar" ? "ar-MA" : "en", abs(paths[x]!)]));
   if (paths.fr) languages["x-default"] = abs(paths.fr);
   return {
     title: opts.absolute ? { absolute: title } : title, description,
     alternates: { canonical: abs(paths[l]!), languages },
-    openGraph: { title, description, url: abs(paths[l]!), siteName: "Darfiamane", locale: { fr: "fr_MA", ar: "ar_MA", en: "en_GB" }[l], type: opts.type ?? "website", images: [{ url: abs("/og.jpg"), width: 1200, height: 630 }] },
+    openGraph: { title, description, url: abs(paths[l]!), siteName: "Darfiamane", locale: { fr: "fr_MA", ar: "ar_MA", en: "en_GB" }[l], ...(opts.article ? { type: "article" as const, publishedTime: opts.article.published, modifiedTime: opts.article.modified } : { type: "website" as const }), images: [{ url: abs("/og.jpg"), width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: [abs("/og.jpg")] },
     ...(opts.noindex ? { robots: { index: false, follow: true } } : {}),
   };

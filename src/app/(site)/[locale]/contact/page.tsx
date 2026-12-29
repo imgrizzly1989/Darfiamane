@@ -8,7 +8,7 @@ type P = { params: Promise<{ locale: Locale }> };
 import { INSTAGRAM, PHONE_DISPLAY, WHATSAPP } from "@/config";
 import { PageHead } from "@/components/site/parts";
 import { WhatsAppForm } from "@/components/site/WhatsApp";
-export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/contact"), t.nav.contact, t.contact.lead); }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/contact"), { fr: "Nous contacter", ar: t.nav.contact, en: "Contact us" }[l], t.contact.lead); }
 export default async function Page({ params }: P) {
   const { locale: l } = await params, t = UI[l], c = t.contact;
   return <><PageHead title={c.h1} lead={c.lead} /><section className="wrap grid gap-14 pb-28 lg:grid-cols-12"><div className="bg-linen p-7 md:p-12 lg:col-span-6"><h2 className="d3 mb-6">{c.wa}</h2><WhatsAppForm l={l} /></div>

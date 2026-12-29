@@ -6,7 +6,7 @@ export const CITY_CONTENT: Record<City, L10n<CityContent>> = {
   casablanca: {
     fr: { h1: "Votre personnel de maison à Casablanca", lead: "Une ville qui va vite, et des foyers qui ont besoin de points fixes.",
       body: ["À Casablanca, la première question est souvent celle des horaires. Entre l’école, le bureau et la circulation, une arrivée à 7 h 30 ou à 8 h 30 ne change pas seulement la matinée : elle change aussi les quartiers où chercher.", "Nous précisons donc le trajet du personnel autant que le vôtre. Une personne qui met quarante minutes pour venir restera plus longtemps qu’une personne qui en met quatre-vingt-dix."],
-      areas: "Anfa, Aïn Diab, Californie, Oasis, Maârif, Gauthier, Racine, Bouskoura, Dar Bouazza", metaDesc: "Agence de personnel de maison à Casablanca : nounou, femme de ménage, chauffeur privé, cuisinière et jardinier. Recherche personnalisée et rencontre avant décision." },
+      areas: "Anfa, Aïn Diab, Californie, Oasis, Maârif, Gauthier, Racine, Bouskoura, Dar Bouazza", metaDesc: "Agence de personnel de maison à Casablanca : nounou, femme de ménage, chauffeur, cuisinière, jardinier. Rencontrez les profils retenus, puis décidez." },
     ar: { h1: "طاقم بيتكم في الدار البيضاء", lead: "مدينة سريعة الإيقاع وبيوت تحتاج إلى الثبات.",
       body: ["في الدار البيضاء غالبا ما يكون السؤال الأول عن المواعيد. فبين المدرسة والمكتب وحركة السير، الوصول في السابعة والنصف أو الثامنة والنصف يغير الأحياء التي نبحث فيها.", "لذلك ندرس مسار العاملين كما ندرس مساركم، لأن قرب السكن عامل أساسي في الاستقرار."],
       areas: "أنفا، عين الذئاب، كاليفورنيا، الوازيس، المعاريف، غوتييه، راسين، بوسكورة، دار بوعزة", metaDesc: "وكالة لخدمات البيوت في الدار البيضاء: مربية أطفال، عاملة منزلية، سائق خاص، طباخة وبستاني." },

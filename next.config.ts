@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
     ];
     return [
       { source: "/:path*", headers: common },
+      { source: "/noto-sans-arabic-:v.woff2", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/operations/:path*", headers: priv },
       { source: "/espace/:path*", headers: priv },
     ];

@@ -20,6 +20,9 @@
   --breakpoint-lg: 64rem;
 }
 
+@font-face { font-family: "Noto Sans Arabic Darfiamane"; src: url("/noto-sans-arabic-v1.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+:root { --f-arabic: "Noto Sans Arabic Darfiamane"; }
+
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; font-weight: 420; -webkit-font-smoothing: antialiased; }

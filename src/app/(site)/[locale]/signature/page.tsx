@@ -7,7 +7,7 @@ export const dynamicParams = false;
 type P = { params: Promise<{ locale: Locale }> };
 import { Closing, PageHead, Photo } from "@/components/site/parts";
 import nounou from "@/images/nounou.jpg";
-export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/signature"), "Darfiamane Signature", t.signature.lead); }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/signature"), { fr: "Nounou, ménage, cuisine : l’offre Signature", ar: "خدمة Signature للأسر", en: "Household staff for families: Signature" }[l], t.signature.lead); }
 export default async function Page({ params }: P) {
   const { locale: l } = await params, t = UI[l], s = t.signature;
   return <><PageHead title={s.h1} lead={s.lead}><p className="mt-10"><Link className="btn" href={`/${l}/recherche`}>{t.nav.find}</Link></p></PageHead>

@@ -1,10 +1,10 @@
 import type { City, Locale, Service } from "@/lib/domain";
 export type Block = { h?: string; p?: string; ul?: string[] };
-export type Article = { slug: string; locale: Locale; category: string; title: string; excerpt: string; date: string; service?: Service; city?: City; blocks: Block[]; draft?: string };
+export type Article = { slug: string; locale: Locale; category: string; title: string; excerpt: string; date: string; updated?: string; /** Titre et description pour Google, si le titre affiché est trop long ou l’extrait trop court. */ seoTitle?: string; seoDesc?: string; service?: Service; city?: City; blocks: Block[]; draft?: string };
 
 /** Articles d'origine. Les suivants se rédigent dans Operations > Journal. `draft` empêche la publication. */
 export const ARTICLES: Article[] = [
-  { slug: "comment-choisir-une-nounou-au-maroc", locale: "fr", category: "Garde d’enfants", title: "Comment choisir une nounou au Maroc ?", date: "2026-12-26", service: "nounou",
+  { slug: "comment-choisir-une-nounou-au-maroc", locale: "fr", category: "Garde d’enfants", title: "Comment choisir une nounou au Maroc ?", date: "2026-12-26", service: "nounou", seoDesc: "Critères, références, rencontre avec l’enfant, premiers jours : une méthode simple pour choisir une nounou au Maroc sans se tromper de profil.",
     excerpt: "Avant de chercher un prénom, décrivez une journée. C’est elle qui vous dira quelle nounou il vous faut.",
     blocks: [
       { p: "La plupart des recherches commencent par un numéro de téléphone transmis par une amie. C’est une bonne source, mais un mauvais point de départ : la nounou qui convenait à ses jumeaux de six ans n’est pas forcément celle de votre bébé de quatre mois." },
@@ -14,7 +14,7 @@ export const ARTICLES: Article[] = [
       { h: "Organisez une rencontre avec l’enfant", p: "Une heure à la maison en dit davantage qu’un long entretien. Observez si elle se met à hauteur de l’enfant, si elle pose des questions, si elle remarque les dangers de la pièce." },
       { h: "Commencez progressivement", p: "Prévoyez quelques jours en votre présence. Montrez les gestes, les numéros d’urgence, les allergies, les règles. Écrivez-les : tout le monde oublie la moitié de ce qu’on lui dit le premier jour." },
     ] },
-  { slug: "questions-entretien-nounou", locale: "fr", category: "Garde d’enfants", title: "Les questions à poser lors d’un entretien avec une nounou", date: "2026-12-26", service: "nounou",
+  { slug: "questions-entretien-nounou", locale: "fr", category: "Garde d’enfants", title: "Les questions à poser lors d’un entretien avec une nounou", date: "2026-12-26", service: "nounou", seoTitle: "Entretien nounou : 12 questions à poser", seoDesc: "Expérience, sécurité, organisation : douze questions concrètes à poser à une nounou en entretien, et celles qu’il vaut mieux ne pas poser.",
     excerpt: "Douze questions concrètes, et quatre que l’on ne pose pas.",
     blocks: [
       { p: "Un entretien réussi ressemble à une conversation. Préparez vos questions, puis laissez parler. Les exemples comptent plus que les qualités annoncées." },
@@ -24,7 +24,7 @@ export const ARTICLES: Article[] = [
       { h: "Ce que l’on ne demande pas", p: "La religion, les projets de grossesse, l’état de santé intime, l’origine de la famille. Ces questions n’apprennent rien sur la capacité à garder un enfant et n’ont pas leur place dans un entretien." },
       { h: "Après l’entretien", p: "Notez vos impressions le jour même, avec la même grille pour chaque personne. Prévenez aussi celles que vous ne retenez pas : c’est une marque de respect, et le monde est petit." },
     ] },
-  { slug: "organiser-le-personnel-d-une-villa", locale: "fr", category: "Résidences privées", title: "Comment organiser le personnel d’une villa ?", date: "2026-12-26", service: "menage",
+  { slug: "organiser-le-personnel-d-une-villa", locale: "fr", category: "Résidences privées", title: "Comment organiser le personnel d’une villa ?", date: "2026-12-26", service: "menage", seoDesc: "Zones, planning, consignes, carnet de maison, temps de repos : comment organiser le travail de plusieurs personnes dans une villa au Maroc.",
     excerpt: "Une villa ne manque pas toujours de personnel. Elle manque souvent d’un planning.",
     blocks: [
       { p: "Quand trois personnes travaillent dans la même maison, les difficultés viennent rarement des compétences. Elles viennent des zones grises : qui ferme les volets, qui commande le gaz, qui prévient lorsque le jardinier ne vient pas." },
@@ -34,7 +34,7 @@ export const ARTICLES: Article[] = [
       { h: "Tenez un carnet de maison", ul: ["Les contacts utiles : plombier, piscine, syndic, urgences", "Les matières fragiles et les produits à ne pas employer", "Les codes, clés et personnes autorisées à entrer", "Le calendrier des entretiens annuels"] },
       { h: "Protégez les temps de repos", p: "Une équipe logée sur place n’est pas disponible en permanence. Écrivez les heures de travail et les jours de repos, puis respectez-les vous-même." },
     ] },
-  { slug: "definir-les-missions-d-une-femme-de-menage", locale: "fr", category: "Organisation du foyer", title: "Comment définir les missions d’une femme de ménage ?", date: "2026-12-26", service: "menage",
+  { slug: "definir-les-missions-d-une-femme-de-menage", locale: "fr", category: "Organisation du foyer", title: "Comment définir les missions d’une femme de ménage ?", date: "2026-12-26", service: "menage", seoTitle: "Femme de ménage : définir ses missions", seoDesc: "Tâches par jour, semaine et mois, temps à prévoir, tâches exclues : comment écrire en une demi-page les missions d’une femme de ménage.",
     excerpt: "« Faire le ménage » n’est pas une mission. Voici comment l’écrire en une demi-page.",
     blocks: [
       { p: "Une description claire évite deux déceptions : celle de la famille qui trouve que ce n’est pas assez, et celle de la personne qui découvre chaque semaine une tâche nouvelle." },
@@ -44,7 +44,7 @@ export const ARTICLES: Article[] = [
       { h: "Montrez une fois", p: "Pliage des serviettes, sens du parquet, objets à ne pas déplacer. Une visite commentée le premier jour vaut mieux que dix remarques ensuite." },
       { h: "Faites le point après un mois", p: "Un quart d’heure, assis, avec la liste. Ce qui fonctionne, ce qui prend trop de temps, ce qu’il faut ajuster." },
     ] },
-  { slug: "recruter-un-chauffeur-prive", locale: "fr", category: "Recrutement", title: "Comment recruter un chauffeur privé ?", date: "2026-12-26", service: "chauffeur",
+  { slug: "recruter-un-chauffeur-prive", locale: "fr", category: "Recrutement", title: "Comment recruter un chauffeur privé ?", date: "2026-12-26", service: "chauffeur", seoDesc: "Horaires, permis, assurance, essai sur votre trajet, confidentialité : les étapes pour recruter un chauffeur privé au Maroc et vérifier l’essentiel.",
     excerpt: "Vingt minutes sur la route vous en diront plus qu’une heure au salon.",
     blocks: [
       { p: "Un chauffeur porte une double responsabilité : la sécurité de ceux qu’il conduit, et la discrétion sur ce qu’il entend. Les deux se vérifient." },
@@ -54,7 +54,7 @@ export const ARTICLES: Article[] = [
       { h: "Avec des enfants", p: "Sièges adaptés, ceintures, règle de remise à un adulte désigné : écrivez ces consignes et demandez au candidat de les reformuler." },
       { h: "La confidentialité", p: "Expliquez ce qui ne doit pas être répété : déplacements, conversations, visiteurs. Un engagement écrit clarifie les choses pour les deux parties." },
     ] },
-  { slug: "personnel-loge-ou-non-loge", locale: "fr", category: "Personnel de maison", title: "Personnel logé ou non logé : quelles différences ?", date: "2026-12-26",
+  { slug: "personnel-loge-ou-non-loge", locale: "fr", category: "Personnel de maison", title: "Personnel logé ou non logé : quelles différences ?", date: "2026-12-26", seoTitle: "Personnel logé ou non logé : que choisir ?", seoDesc: "Quand loger une nounou ou une femme de ménage, quand l’éviter, ce qu’il faut offrir et ce qu’il faut écrire avant le premier jour.",
     excerpt: "Loger une personne facilite les horaires. Cela change aussi votre maison, et sa vie.",
     blocks: [
       { p: "La question se pose souvent pour des raisons pratiques : départ très tôt, enfant en bas âge, maison éloignée. La réponse dépend moins de votre budget que de la place que vous pouvez offrir." },
@@ -64,7 +64,7 @@ export const ARTICLES: Article[] = [
       { h: "Ce qu’il faut écrire", p: "Heures de travail, pauses, jour de repos, visites, usage du téléphone, départs en congé. Le fait de dormir sur place ne transforme pas la nuit en temps de travail." },
       { h: "L’option intermédiaire", p: "Un transport pris en charge ou des horaires décalés d’une heure règlent parfois la question sans changer l’organisation de la maison." },
     ] },
-  { slug: "combien-coute-une-femme-de-menage-au-maroc", locale: "fr", category: "Budget", title: "Combien coûte une femme de ménage au Maroc ?", date: "2026-12-26", service: "menage",
+  { slug: "combien-coute-une-femme-de-menage-au-maroc", locale: "fr", category: "Budget", title: "Combien coûte une femme de ménage au Maroc ?", date: "2026-12-26", service: "menage", seoDesc: "De 2 500 à 5 500 DH par mois à temps plein à Casablanca : les repères de prix d’une femme de ménage au Maroc, et comment calculer votre budget.",
     excerpt: "Les montants affichés varient du simple au double. Voici pourquoi, et comment calculer le vôtre.",
     blocks: [
       { p: "Le salaire dépend de la ville, des heures, des tâches et de l’expérience. Les chiffres ci-dessous sont des ordres de grandeur relevés en décembre 2026 sur des sites marocains du secteur. Ce ne sont pas les tarifs de Darfiamane : nos conditions vous sont remises par écrit avant tout engagement." },
@@ -75,7 +75,7 @@ export const ARTICLES: Article[] = [
       { h: "Un minimum légal existe", p: "Le travail domestique est encadré par la loi 19-12, qui prévoit un salaire plancher et un contrat écrit. Le montant évolue : vérifiez celui en vigueur auprès de l’inspection du travail avant de fixer une rémunération." },
       { h: "Le salaire trop bas coûte cher", p: "Une personne qui trouve mieux ailleurs part au bout de quelques semaines, et la recherche recommence. Une rémunération correcte, versée à date fixe, reste le premier moyen de garder quelqu’un de bien." },
     ] },
-  { slug: "salaire-nounou-maroc", locale: "fr", category: "Budget", title: "Quel salaire pour une nounou au Maroc ?", date: "2026-12-26", service: "nounou",
+  { slug: "salaire-nounou-maroc", locale: "fr", category: "Budget", title: "Quel salaire pour une nounou au Maroc ?", date: "2026-12-26", service: "nounou", seoDesc: "Nounou à temps plein, non logée ou logée : les repères de salaire au Maroc, de 2 000 à 5 000 DH par mois, et ce qui fait varier le montant.",
     excerpt: "L’âge de l’enfant, les langues et les heures comptent davantage que la ville.",
     blocks: [
       { p: "Il n’existe pas de tarif unique. Les montants cités ici ont été relevés en décembre 2026 sur des sites marocains spécialisés et servent de repère. Ils ne constituent pas une offre de Darfiamane." },
@@ -85,10 +85,10 @@ export const ARTICLES: Article[] = [
       { h: "Prévoyez le reste", p: "Transport, repas, cotisations sociales, congés et jours fériés s’ajoutent au salaire. Écrivez qui prend en charge quoi, avant le premier jour." },
       { h: "Parlez d’argent tôt", p: "Annoncez une fourchette au premier échange. Vous évitez une rencontre inutile et la personne sait que vous êtes sérieux. La loi 19-12 prévoit aussi un salaire minimum : l’inspection du travail vous indiquera le montant en vigueur." },
     ] },
-  { slug: "vacances-scolaires-maroc-2026-2027", locale: "fr", category: "Vie au Maroc", title: "Vacances scolaires 2027 au Maroc : dates et garde des enfants", date: "2026-12-26", service: "nounou",
-    excerpt: "Prochaines vacances : du dimanche 24 au dimanche 31 janvier 2027. Voici les dates suivantes, et comment organiser la garde.",
+  { slug: "vacances-scolaires-maroc-2026-2027", locale: "fr", category: "Vie au Maroc", title: "Vacances scolaires 2027 au Maroc : dates et garde des enfants", date: "2026-12-26", service: "nounou", seoTitle: "Vacances scolaires 2027 au Maroc : les dates", updated: "2026-12-29",
+    excerpt: "Janvier, mars et mai 2027 : les dates de l’école marocaine, celles de la mission française, et comment organiser la garde.",
     blocks: [
-      { h: "École marocaine, publique et privée", p: "Ces dates suivent la décision ministérielle du 3 juillet 2026 sur l’année scolaire 2026-2027, telle que la presse et les sites éducatifs l’ont publiée.", ul: ["Vacances de mi-année : du 24 au 31 janvier 2027, reprise le lundi 1er février", "Troisième période : du 21 au 28 mars 2027, reprise le lundi 29 mars", "Quatrième période : du 9 au 16 mai 2027, reprise le lundi 17 mai", "Déjà passées : 18 au 25 octobre et 6 au 13 décembre 2026"] },
+      { h: "École marocaine, publique et privée", p: "Ces dates suivent la décision ministérielle du 3 juillet 2026 sur l’année scolaire 2026-2027, telle que la presse et les sites éducatifs l’ont publiée.", ul: ["Vacances de mi-année : du 24 au 31 janvier 2027, reprise le lundi 1er février", "Troisième période : du 21 au 28 mars 2027, reprise le lundi 29 mars", "Quatrième période : du 9 au 16 mai 2027, reprise le lundi 17 mai", "En 2026 : du 18 au 25 octobre et du 6 au 13 décembre"] },
       { h: "Mission française", p: "Le calendrier diffère. Vérifiez toujours celui que publie l’établissement de votre enfant.", ul: ["Fin d’année : du 19 décembre 2026 au 4 janvier 2027", "Hiver : du 20 février au 8 mars 2027", "Printemps : du 24 avril au 10 mai 2027"] },
       { h: "Jours fériés à date fixe", ul: ["Vendredi 1er janvier : Nouvel An", "Lundi 11 janvier : Manifeste de l’Indépendance", "Jeudi 14 janvier : Nouvel An amazigh", "Samedi 1er mai : fête du Travail"] },
       { h: "Ramadan et fêtes religieuses", p: "Les dates de l’Aïd al-Fitr et de l’Aïd al-Adha dépendent de l’observation de la lune et sont confirmées peu avant. Gardez une marge dans l’organisation, surtout si votre nounou rejoint sa famille dans une autre ville." },
@@ -96,7 +96,7 @@ export const ARTICLES: Article[] = [
       { h: "Organiser la garde", ul: ["Un mois avant : annoncez les dates et les horaires élargis à votre nounou", "Trois semaines avant : cherchez un renfort si les journées dépassent ses heures habituelles", "Une semaine avant : préparez les sorties, les repas et les numéros utiles", "Convenez à l’avance de la rémunération des heures supplémentaires"] },
       { h: "Pendant les vacances, votre nounou aussi se repose", p: "Fixez ses congés en début d’année, en même temps que le calendrier scolaire. C’est la meilleure façon d’éviter une absence au mauvais moment." },
     ] },
-  { slug: "tarif-femme-de-menage-casablanca", locale: "fr", category: "Budget", title: "Tarif d’une femme de ménage à Casablanca : heure, jour, mois", date: "2026-12-26", service: "menage", city: "casablanca",
+  { slug: "tarif-femme-de-menage-casablanca", locale: "fr", category: "Budget", title: "Tarif d’une femme de ménage à Casablanca : heure, jour, mois", date: "2026-12-26", service: "menage", city: "casablanca", seoTitle: "Tarif d’une femme de ménage à Casablanca", seoDesc: "À l’heure, de 25 à 100 DH ; au mois, de 2 500 à 5 500 DH à temps plein : les repères de prix à Casablanca et ce que chaque montant comprend.",
     excerpt: "De 25 à 100 DH de l’heure : l’écart s’explique par ce que le prix comprend.",
     blocks: [
       { p: "Ces repères ont été relevés en décembre 2026 sur des sites marocains de ménage et d’emploi à domicile. Ils décrivent le marché. Ce ne sont pas les tarifs de Darfiamane, qui vous sont remis par écrit avant tout engagement." },
@@ -108,7 +108,7 @@ export const ARTICLES: Article[] = [
       { h: "Un exemple de calcul", p: "Pour un appartement de 120 m², comptez deux demi-journées par semaine, soit environ 35 heures par mois. À 45 DH de l’heure, cela représente près de 1 575 DH, avant le transport et les cotisations. Faites le même calcul avec vos propres heures." },
       { h: "Méfiez-vous d’un prix trop bas", p: "Un montant très inférieur au marché cache souvent des heures non comptées ou une absence de déclaration. La loi 19-12 fixe un salaire minimum : l’inspection du travail vous donnera le montant en vigueur." },
     ] },
-  { slug: "prix-jardinier-maroc", locale: "fr", category: "Budget", title: "Quel est le prix d’un jardinier au Maroc ?", date: "2026-12-26", service: "jardin",
+  { slug: "prix-jardinier-maroc", locale: "fr", category: "Budget", title: "Quel est le prix d’un jardinier au Maroc ?", date: "2026-12-26", service: "jardin", seoDesc: "Au passage, dès 200 DH, ou au mois, de 700 à 4 500 DH : les repères de prix d’un jardinier au Maroc selon la surface et la fréquence.",
     excerpt: "Au passage, au forfait ou au mois : trois façons de payer, et des résultats très différents.",
     blocks: [
       { p: "Les montants ci-dessous viennent de sites marocains consultés en décembre 2026. Ils varient beaucoup d’une source à l’autre et servent de repères, pas de devis Darfiamane." },

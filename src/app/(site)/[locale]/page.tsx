@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AVAILABILITY, CITIES, CITY_NAME, SERVICES, SERVICE_NAME, serviceSlug, type Locale } from "@/lib/domain";
@@ -23,11 +23,14 @@ export async function generateMetadata({ params }: P): Promise<Metadata> { const
 export default async function Home({ params }: P) {
   const { locale: l } = await params;
   const t = UI[l], said = await testimonials(), faq = t.faq.items.map(([q, a]) => ({ q, a }));
+  const wide = getImageProps({ src: cour, alt: "", fill: true, sizes: "100vw", quality: 80 }).props;
   return <>
+    {/* Sur téléphone, cette photo est masquée : on ne la précharge que sur grand écran. */}
+    <link rel="preload" as="image" imageSrcSet={wide.srcSet} imageSizes="100vw" media="(min-width: 64rem)" />
     <Ld json={graph(orgLd(), { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Darfiamane", inLanguage: ["fr", "ar", "en"], publisher: { "@id": `${SITE_URL}/#organization` } }, faqLd(faq))} />
 
     <section className="relative lg:min-h-[min(100svh,64rem)]">
-      <div className="threshold absolute inset-0 hidden lg:block rtl:-scale-x-100"><Image src={cour} alt={t.hero.alt} fill preload sizes="100vw" quality={80} className="object-cover object-[86%_50%] xl:object-[78%_50%]" /></div>
+      <div className="threshold absolute inset-0 hidden lg:block rtl:-scale-x-100"><Image src={cour} alt={t.hero.alt} fill sizes="100vw" quality={80} className="object-cover object-[86%_50%] xl:object-[78%_50%]" /></div>
       <div className="wrap relative flex flex-col justify-end pt-32 pb-10 lg:min-h-[min(100svh,64rem)] lg:pt-36 lg:pb-20">
         <p className="text-[.85rem] font-semibold tracking-[.08em] text-forest rtl:tracking-normal">{t.hero.eyebrow}</p>
         <h1 className="d1 mt-5 lg:max-w-[10.500em] lg:max-xl:max-w-[48%] lg:max-xl:text-[clamp(2.500rem,5.200vw,4rem)]">{t.hero.title.map((x) => <span key={x} className="block">{x}</span>)}</h1>

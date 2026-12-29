@@ -8,7 +8,7 @@ type P = { params: Promise<{ locale: Locale }> };
 import { Photo } from "@/components/site/parts";
 import linge from "@/images/linge.jpg";
 import chauffeur from "@/images/chauffeur.jpg";
-export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/privilege"), "Darfiamane Privilege", t.privPage.lead); }
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { locale: l } = await params, t = UI[l]; return meta(l, same("/privilege"), { fr: "Personnel pour résidences privées : Privilege", ar: "طاقم الإقامات الخاصة: Privilege", en: "Private residence staff: Privilege" }[l], t.privPage.lead); }
 export default async function Page({ params }: P) {
   const { locale: l } = await params, t = UI[l], p = t.privPage;
   return <div className="on-dark bg-forest text-ivory [&_h1]:text-ivory [&_h2]:text-ivory [&_h3]:text-ivory">
